@@ -1,0 +1,31 @@
+{
+  "file_size_gb": 4.572091619484127,
+  "total_rows": 33696013,
+  "column_count": 19,
+  "start_time": "2024-12-01 08:00:00",
+  "end_time": "2025-04-30 07:00:00",
+  "local_start_time": "2024-12-01 00:00:00",
+  "local_end_time": "2025-04-30 00:00:00",
+  "module_count": 13,
+  "sample_rows": 170000,
+  "quality": {
+    "non_positive_phase_voltage_rows": 0,
+    "negative_current_rows": 0,
+    "negative_active_power_rows": 0,
+    "power_factor_outside_0_100_rows": 0,
+    "non_positive_timestamp_steps": 13,
+    "adjacent_duplicate_timestamp_steps": 0,
+    "energy_decrease_steps": 0
+  },
+  "operation_counts": {
+    "1.0": 33696013
+  },
+  "top_timestamp_intervals_ms": {
+    "5000": 33695987,
+    "-3595000": 13
+  },
+  "timestamp_localtime_offsets_seconds": {
+    "28800": 22042800,
+    "25200": 11653213
+  }
+}

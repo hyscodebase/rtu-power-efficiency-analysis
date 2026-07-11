@@ -1,0 +1,9 @@
+metric,value
+mean VI-weighted phase PF (%),92.4574985309643
+mean P/Q PF (%),97.91810027062893
+mean absolute PF gap (pp),5.508101248314391
+share with PF gap > 5pp (%),55.607692307692304
+P ~ coef * mean(VI): coefficient,0.8000000763116502
+P ~ coef * mean(VI): R-squared,0.9999998389611657
+mean P/mean(VI) ratio,0.8000000615478655
+std P/mean(VI) ratio,8.437754742546898e-05

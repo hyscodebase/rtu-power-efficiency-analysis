@@ -1,0 +1,178 @@
+{
+  "cache_version": 3,
+  "file_size_bytes": 4909245995,
+  "file_mtime_ns": 1745213674000000000,
+  "window_minutes": 15,
+  "expected_interval_seconds": 5,
+  "rows": 33696013,
+  "columns": 19,
+  "module_counts": {
+    "1(PM-3)": 2592001,
+    "11(우측분전반1)": 2592001,
+    "12(4호기)": 2592001,
+    "13(3호기)": 2592001,
+    "14(2호기)": 2592001,
+    "15(예비건조기)": 2592001,
+    "16(호이스트)": 2592001,
+    "17(6호기)": 2592001,
+    "18(우측분전반2)": 2592001,
+    "2(L-1전등)": 2592001,
+    "3(분쇄기(2))": 2592001,
+    "4(분쇄기(1))": 2592001,
+    "5(좌측분전반)": 2592001
+  },
+  "operation_counts": {
+    "1": 33696013
+  },
+  "missing_counts": {
+    "module(equipment)": 0,
+    "timestamp": 0,
+    "localtime": 0,
+    "operation": 0,
+    "voltageR": 0,
+    "voltageS": 0,
+    "voltageT": 0,
+    "voltageRS": 0,
+    "voltageST": 0,
+    "voltageTR": 0,
+    "currentR": 0,
+    "currentS": 0,
+    "currentT": 0,
+    "activePower": 0,
+    "powerFactorR": 0,
+    "powerFactorS": 0,
+    "powerFactorT": 0,
+    "reactivePowerLagging": 0,
+    "accumActiveEnergy": 0
+  },
+  "quality_counts": {
+    "timestamp_non_increasing_steps": 13,
+    "timestamp_adjacent_duplicates": 0,
+    "localtime_non_increasing_steps": 0,
+    "non_positive_phase_voltage_rows": 0,
+    "negative_current_rows": 0,
+    "non_positive_active_power_rows": 0,
+    "power_factor_outside_0_100_rows": 0,
+    "low_pf_rows": 51914,
+    "low_mean_voltage_rows": 13049,
+    "severe_phase_voltage_rows": 9000,
+    "current_unbalance_gt_reference_rows": 32228277,
+    "line_voltage_unbalance_gt_reference_rows": 428,
+    "pf_gap_gt_5pp_rows": 18731592
+  },
+  "timestamp_interval_counts_ms": {
+    "5000": 33695987,
+    "-3595000": 13
+  },
+  "timestamp_duplicate_key_excess_estimate": 9360,
+  "timestamp_duplicate_rows_in_groups_estimate": 18720,
+  "module_energy": {
+    "1(PM-3)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10837489,
+      "integrated_energy_wh": 10837493.258914523,
+      "relative_error_pct": 3.929798242772539e-05
+    },
+    "11(우측분전반1)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10835682,
+      "integrated_energy_wh": 10835686.308684114,
+      "relative_error_pct": 3.9763847945766315e-05
+    },
+    "12(4호기)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10836119,
+      "integrated_energy_wh": 10836121.925155299,
+      "relative_error_pct": 2.699449220504477e-05
+    },
+    "13(3호기)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10831258,
+      "integrated_energy_wh": 10831263.080873955,
+      "relative_error_pct": 4.6909361359882393e-05
+    },
+    "14(2호기)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10834922,
+      "integrated_energy_wh": 10834925.878883023,
+      "relative_error_pct": 3.579982415023375e-05
+    },
+    "15(예비건조기)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10837471,
+      "integrated_energy_wh": 10837475.25696691,
+      "relative_error_pct": 3.9280076591611346e-05
+    },
+    "16(호이스트)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10835157,
+      "integrated_energy_wh": 10835158.726900736,
+      "relative_error_pct": 1.5937939209095018e-05
+    },
+    "17(6호기)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10835793,
+      "integrated_energy_wh": 10835796.715090519,
+      "relative_error_pct": 3.428535889175167e-05
+    },
+    "18(우측분전반2)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10836167,
+      "integrated_energy_wh": 10836171.519052124,
+      "relative_error_pct": 4.1703418964020287e-05
+    },
+    "2(L-1전등)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10835695,
+      "integrated_energy_wh": 10835697.455521138,
+      "relative_error_pct": 2.266140878259252e-05
+    },
+    "3(분쇄기(2))": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10834452,
+      "integrated_energy_wh": 10834456.363557605,
+      "relative_error_pct": 4.027483443623043e-05
+    },
+    "4(분쇄기(1))": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10838626,
+      "integrated_energy_wh": 10838629.976932695,
+      "relative_error_pct": 3.66922218289982e-05
+    },
+    "5(좌측분전반)": {
+      "rows": 2592001,
+      "first_localtime": 20241201000000,
+      "last_localtime": 20250430000000,
+      "counter_energy_wh": 10836936,
+      "integrated_energy_wh": 10836940.06024212,
+      "relative_error_pct": 3.746669833776405e-05
+    }
+  },
+  "sample_rows": 104000,
+  "row_anomaly_rows": 64963,
+  "scan_seconds": 73.94255454199993
+}

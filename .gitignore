@@ -1,0 +1,41 @@
+# macOS and IDE metadata
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.log
+
+# Local plotting caches
+.mplconfig/
+**/.mplconfig/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Raw telemetry is distributed as a private GitHub Release asset.
+/rtu_data_full.csv
+/rtu_data_full.csv.zip
+
+# Large or row-level generated data. Rebuild these from the notebook.
+/eda_outputs/sample_rows.csv
+/eda_outputs/hourly_summary.csv
+/rtu_efficiency_outputs/balanced_sample.csv
+/rtu_efficiency_outputs/row_level_anomalies.csv
+/rtu_efficiency_outputs/anomaly_runs.csv
+/rtu_efficiency_outputs/window_15min.csv
+/rtu_efficiency_outputs/scored_15min_windows.csv

@@ -1,0 +1,37 @@
+{
+  "title": "RTU 전력 데이터 분석 A to Z",
+  "version": "1.0",
+  "language": "ko",
+  "build_date": "2026-07-11",
+  "source_files": [
+    "front_matter.md",
+    "part_1_electrical_and_rtu_basics.md",
+    "part_2_data_eda_statistics.md",
+    "part_3_detection_case_study.md",
+    "part_4_workbook_appendices.md"
+  ],
+  "source_markdown": "RTU_Energy_Analytics_A_to_Z_KO_v1.0.md",
+  "source_html": "RTU_Energy_Analytics_A_to_Z_KO_v1.0.html",
+  "figures": [
+    "01_rows_by_equipment.png",
+    "02_core_distributions.png",
+    "03_meter_consistency.png",
+    "04_equipment_exposure.png",
+    "05_monthly_anomaly_exposure.png",
+    "06_top_risk_windows.png",
+    "07_daily_trends.png"
+  ],
+  "chapters": 32,
+  "exercises": 10,
+  "character_count": 97696,
+  "pdf": "editions/RTU_Energy_Analytics_A_to_Z_KO_v1.0.pdf",
+  "pdf_bytes": 2683012,
+  "pdf_sha256": "6398e54fa314b741d55299a53b6ed3f504ea1db62be01216a87d4bae722f8682",
+  "pdf_pages": 118,
+  "qa": {
+    "nearly_blank_pages": [],
+    "edge_touch_pages": [],
+    "min_ink_ratio": 0.009328,
+    "max_ink_ratio": 0.494269
+  }
+}
