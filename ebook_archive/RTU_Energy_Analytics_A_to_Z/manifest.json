@@ -1,8 +1,9 @@
 {
+  "manifest_schema_version": 2,
   "title": "RTU 전력 데이터 분석 A to Z",
   "version": "1.0",
   "language": "ko",
-  "build_date": "2026-07-11",
+  "build_date": "2026-07-14",
   "source_files": [
     "front_matter.md",
     "part_1_electrical_and_rtu_basics.md",
@@ -23,15 +24,324 @@
   ],
   "chapters": 32,
   "exercises": 10,
-  "character_count": 97696,
+  "character_count": 111081,
   "pdf": "editions/RTU_Energy_Analytics_A_to_Z_KO_v1.0.pdf",
-  "pdf_bytes": 2683012,
-  "pdf_sha256": "6398e54fa314b741d55299a53b6ed3f504ea1db62be01216a87d4bae722f8682",
-  "pdf_pages": 118,
+  "pdf_bytes": 3278110,
+  "pdf_sha256": "41998cc237abc7fb33f52b7075138b7eb549728288a6590e0e4365c651b65659",
+  "pdf_pages": 121,
+  "input_fingerprint": "ccf038ae71e7f02f19a043fa2fa8563b0b04d749f7978963095c4b5cf5149177",
+  "inputs": {
+    "sources": {
+      "front_matter.md": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/front_matter.md",
+        "bytes": 5621,
+        "sha256": "90bbf5f3b37e173cacda43491e4f54276db7d7da68a7e0bb99089e2fe3653ec3"
+      },
+      "part_1_electrical_and_rtu_basics.md": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/part_1_electrical_and_rtu_basics.md",
+        "bytes": 52826,
+        "sha256": "ec955eb7f16a525d4a5dca9351a1bebd3cb929eb2cf63b656a31cd2b930df829"
+      },
+      "part_2_data_eda_statistics.md": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/part_2_data_eda_statistics.md",
+        "bytes": 80762,
+        "sha256": "f63a115dd19bc79ccef4ca249eda9bfe91c494ed1063c04cc870eaa0d38b484f"
+      },
+      "part_3_detection_case_study.md": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/part_3_detection_case_study.md",
+        "bytes": 34720,
+        "sha256": "29b6fe5f6f03b6c90aa5749ff88675740020201489bf7ba65df726687c794b9b"
+      },
+      "part_4_workbook_appendices.md": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/part_4_workbook_appendices.md",
+        "bytes": 29123,
+        "sha256": "77f41cd19c7499cd3a931d9c84478553bbb27a8795a49349f875fde667d4ea5b"
+      }
+    },
+    "figures": {
+      "01_rows_by_equipment.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/01_rows_by_equipment.png",
+          "bytes": 35631,
+          "sha256": "eec11b68b69b4ee7826a849fde5faaf73c33a6c12fe0db5b3350267f5beb79f8"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/01_rows_by_equipment.png",
+          "bytes": 35631,
+          "sha256": "eec11b68b69b4ee7826a849fde5faaf73c33a6c12fe0db5b3350267f5beb79f8"
+        }
+      },
+      "02_core_distributions.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/02_core_distributions.png",
+          "bytes": 125921,
+          "sha256": "875847e53a9646f101a0d4a6b4a9c33f3c386447f5b2016c8e305098c43b79b3"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/02_core_distributions.png",
+          "bytes": 125921,
+          "sha256": "875847e53a9646f101a0d4a6b4a9c33f3c386447f5b2016c8e305098c43b79b3"
+        }
+      },
+      "03_meter_consistency.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/03_meter_consistency.png",
+          "bytes": 148805,
+          "sha256": "90325ca7ff1f149c836607b061785a8f550beaa338d945daec3e7d82760d0e34"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/03_meter_consistency.png",
+          "bytes": 148805,
+          "sha256": "90325ca7ff1f149c836607b061785a8f550beaa338d945daec3e7d82760d0e34"
+        }
+      },
+      "04_equipment_exposure.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/04_equipment_exposure.png",
+          "bytes": 95670,
+          "sha256": "9e036ee5f4d588eeb8ac998ae4c054c8edd404343d4ab42fd60da663eac63563"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/04_equipment_exposure.png",
+          "bytes": 95670,
+          "sha256": "9e036ee5f4d588eeb8ac998ae4c054c8edd404343d4ab42fd60da663eac63563"
+        }
+      },
+      "05_monthly_anomaly_exposure.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/05_monthly_anomaly_exposure.png",
+          "bytes": 65854,
+          "sha256": "c8b0357c812074bf6cdab553fa47ce0de3bcc58ed81dc18f69e3a57d83d4ecfd"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/05_monthly_anomaly_exposure.png",
+          "bytes": 65854,
+          "sha256": "c8b0357c812074bf6cdab553fa47ce0de3bcc58ed81dc18f69e3a57d83d4ecfd"
+        }
+      },
+      "06_top_risk_windows.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/06_top_risk_windows.png",
+          "bytes": 78625,
+          "sha256": "c460e88e35e8a88ced7464e98acf932d721a80a3057e708badd4ff960fcb6601"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/06_top_risk_windows.png",
+          "bytes": 78625,
+          "sha256": "c460e88e35e8a88ced7464e98acf932d721a80a3057e708badd4ff960fcb6601"
+        }
+      },
+      "07_daily_trends.png": {
+        "canonical": {
+          "path": "rtu_efficiency_outputs/figures/07_daily_trends.png",
+          "bytes": 504226,
+          "sha256": "6ed8fb0b67878a1678b78fe306a8d43119f9d54cdc16041bf305e5b767a4d772"
+        },
+        "archive": {
+          "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/figures/07_daily_trends.png",
+          "bytes": 504226,
+          "sha256": "6ed8fb0b67878a1678b78fe306a8d43119f9d54cdc16041bf305e5b767a4d772"
+        }
+      }
+    },
+    "fonts": {
+      "Pretendard-Regular.ttf": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/fonts/Pretendard-Regular.ttf",
+        "bytes": 2725828,
+        "sha256": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324"
+      },
+      "Pretendard-SemiBold.ttf": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/fonts/Pretendard-SemiBold.ttf",
+        "bytes": 2671468,
+        "sha256": "5e1c548732af70873103066c16e1369b9a8a871f0b38c321a1d5bc73e43cea2d"
+      },
+      "Pretendard-Bold.ttf": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/fonts/Pretendard-Bold.ttf",
+        "bytes": 2661752,
+        "sha256": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985"
+      },
+      "LICENSE-Pretendard.txt": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/fonts/LICENSE-Pretendard.txt",
+        "bytes": 4816,
+        "sha256": "82e9c8a4b203261f10ddba1296422d64914ff3d4b7bd8a12896d03f0f088d70a"
+      }
+    },
+    "pipeline": {
+      "build_ebook.py": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/build_ebook.py",
+        "bytes": 71574,
+        "sha256": "8445b0ae82e953a6ce7427d9ed11bd3ce6bb41f950a23f33e4cc190235b82bd8"
+      },
+      "audit_render.py": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/audit_render.py",
+        "bytes": 45571,
+        "sha256": "23f5a3b962b1aa2ea299532136766f8e936e694734a9038b51a162c282c433d9"
+      },
+      "render_pdf_pages.swift": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/render_pdf_pages.swift",
+        "bytes": 17670,
+        "sha256": "13883addcb2561c405e948f45243cf4e10c32e92b5cd169b2fb2e2325fdd56d7"
+      }
+    }
+  },
+  "tools": {
+    "python": "3.13.7",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "chrome": "Google Chrome 150.0.7871.115",
+    "swift": "swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+    "pillow": "12.2.0",
+    "pdf_renderer_flags": [
+      "--headless=new",
+      "--disable-gpu",
+      "--disable-extensions",
+      "--no-pdf-header-footer",
+      "--print-to-pdf=<staged-path>"
+    ]
+  },
+  "build_settings": {
+    "pipeline_version": "ebook-pipeline-v2",
+    "build_date": "2026-07-14",
+    "expected_figures": 7,
+    "qa_schema_version": 2,
+    "pdf_renderer": "Google Chrome 150.0.7871.115",
+    "page_renderer": "PDFKit via swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)"
+  },
+  "artifacts": {
+    "markdown": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/RTU_Energy_Analytics_A_to_Z_KO_v1.0.md",
+      "bytes": 203076,
+      "sha256": "5b75880decf5e06cec6859eb44d5bb581374cebd48452a66622b766eab38939c"
+    },
+    "html": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/RTU_Energy_Analytics_A_to_Z_KO_v1.0.html",
+      "bytes": 1682491,
+      "sha256": "407dca1294e507fef04bcc17f9e548f901de864a0c7c002e87e71d2a16bfcedd"
+    },
+    "pdf": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/editions/RTU_Energy_Analytics_A_to_Z_KO_v1.0.pdf",
+      "bytes": 3278110,
+      "sha256": "41998cc237abc7fb33f52b7075138b7eb549728288a6590e0e4365c651b65659"
+    },
+    "qa_report": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/render_audit.json",
+      "bytes": 101521,
+      "sha256": "ff52d05cc6ce5db606cd4a0a87349e9d23aa62931753ceeca69c11ad429148c1"
+    },
+    "render_metadata": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/render_metadata.json",
+      "bytes": 74400,
+      "sha256": "eceed2420bf98928f7e4dc65a2c16ced5d2168b1bfca482b18444cfc84db141a"
+    },
+    "contact_sheets": [
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-001-020.png",
+        "bytes": 484450,
+        "sha256": "926e1030b6f46f2c637db5744ade534f3e2ae876d01b3ee81e5a0f2867e2c4f9"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-021-040.png",
+        "bytes": 578307,
+        "sha256": "85636478a6990e3f92ab9cab451605ee685e864cbccf6bb82710bac31f5266c1"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-041-060.png",
+        "bytes": 493092,
+        "sha256": "dcc49e132512cea69f7bafbeaa0c42dd9a76ab74e4ce5828c48fb7fa708e31a1"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-061-080.png",
+        "bytes": 532109,
+        "sha256": "898cfe2d313e8078f5ac4ef8148505f833ed494afcd225ac76ff5b3d053f7288"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-081-100.png",
+        "bytes": 414982,
+        "sha256": "e40744da69cab4809084b6369c148a86bc9545c31a778f3045a3a448176f0f28"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-101-120.png",
+        "bytes": 404579,
+        "sha256": "03178cda832881b4fadad36658e105e55f2942c8cc30ebad16482fff2f925520"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-121-121.png",
+        "bytes": 17794,
+        "sha256": "1da8f79e89906e4fcaefdfd5bbbaf85ac2eef826aae999212912425d809fbeb8"
+      }
+    ],
+    "visual_review": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/visual_review.json",
+      "bytes": 1810,
+      "sha256": "ceee63cb35b7be6bfbec367a15e9f6612d653dd7dd942e83ac07413e2d2d4b14"
+    }
+  },
+  "relations": {
+    "pdf_input_html_sha256": "407dca1294e507fef04bcc17f9e548f901de864a0c7c002e87e71d2a16bfcedd",
+    "qa_input_pdf_sha256": "41998cc237abc7fb33f52b7075138b7eb549728288a6590e0e4365c651b65659",
+    "qa_input_html_sha256": "407dca1294e507fef04bcc17f9e548f901de864a0c7c002e87e71d2a16bfcedd",
+    "rendered_pages_sha256": "1de346cf4f7ceaa6045c3cbbc107f1e0d6da2e0d3e308f249949543bf846794e"
+  },
   "qa": {
+    "status": "PASS",
+    "report": {
+      "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/render_audit.json",
+      "bytes": 101521,
+      "sha256": "ff52d05cc6ce5db606cd4a0a87349e9d23aa62931753ceeca69c11ad429148c1"
+    },
+    "contact_sheets": [
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-001-020.png",
+        "bytes": 484450,
+        "sha256": "926e1030b6f46f2c637db5744ade534f3e2ae876d01b3ee81e5a0f2867e2c4f9"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-021-040.png",
+        "bytes": 578307,
+        "sha256": "85636478a6990e3f92ab9cab451605ee685e864cbccf6bb82710bac31f5266c1"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-041-060.png",
+        "bytes": 493092,
+        "sha256": "dcc49e132512cea69f7bafbeaa0c42dd9a76ab74e4ce5828c48fb7fa708e31a1"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-061-080.png",
+        "bytes": 532109,
+        "sha256": "898cfe2d313e8078f5ac4ef8148505f833ed494afcd225ac76ff5b3d053f7288"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-081-100.png",
+        "bytes": 414982,
+        "sha256": "e40744da69cab4809084b6369c148a86bc9545c31a778f3045a3a448176f0f28"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-101-120.png",
+        "bytes": 404579,
+        "sha256": "03178cda832881b4fadad36658e105e55f2942c8cc30ebad16482fff2f925520"
+      },
+      {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-121-121.png",
+        "bytes": 17794,
+        "sha256": "1da8f79e89906e4fcaefdfd5bbbaf85ac2eef826aae999212912425d809fbeb8"
+      }
+    ],
     "nearly_blank_pages": [],
     "edge_touch_pages": [],
-    "min_ink_ratio": 0.009328,
-    "max_ink_ratio": 0.494269
+    "overflow_risk_pages": [],
+    "glyph_issue_pages": [],
+    "link_failures": [],
+    "link_failure_count": 0,
+    "visual_review": {
+      "status": "PASS",
+      "reviewer": "OpenAI Codex",
+      "reviewed_at": "2026-07-14T05:32:19.726748+00:00",
+      "evidence": {
+        "path": "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/visual_review.json",
+        "bytes": 1810,
+        "sha256": "ceee63cb35b7be6bfbec367a15e9f6612d653dd7dd942e83ac07413e2d2d4b14"
+      }
+    },
+    "min_ink_ratio": 0.009649,
+    "max_ink_ratio": 0.533981
   }
 }

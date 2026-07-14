@@ -1,5 +1,5 @@
-module(equipment),event_type,events,anomaly_rows,max_duration_seconds,median_duration_seconds
-15(예비건조기),low_pf,25991,26244,15,5.0
-17(6호기),low_pf,25414,25670,15,5.0
-13(3호기),low_mean_voltage,12991,13049,10,5.0
-13(3호기),severe_phase_voltage,8979,9000,10,5.0
+module(equipment),event_type,events,anomaly_rows,max_duration_seconds,median_duration_seconds,source_matched_rows,source_cached_rows,source_truncated
+15(예비건조기),low_pf,25991,26244,15,5.0,64963,64963,False
+17(6호기),low_pf,25414,25670,15,5.0,64963,64963,False
+13(3호기),low_mean_voltage,12991,13049,10,5.0,64963,64963,False
+13(3호기),severe_phase_voltage,8979,9000,10,5.0,64963,64963,False

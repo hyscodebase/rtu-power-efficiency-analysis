@@ -1,4 +1,4 @@
-module(equipment),date,rows,active_power_sum,pf_sum,low_pf_rows,low_voltage_rows,risk_mean,relative_excess_energy_wh,active_power_mean,pf_vi_weighted_pct,low_pf_exposure_pct,low_voltage_exposure_pct
+module(equipment),date,rows,active_power_sum,pf_sum,low_pf_rows,low_voltage_rows,risk_mean,relative_excess_active_power_time_native_hours,active_power_mean,pf_vi_weighted_pct,low_pf_exposure_pct,low_voltage_exposure_pct
 1(PM-3),2024-12-01,17280,52141194.76898193,1597817.9511758047,0,0,0.30190731225333284,8.151359204305436,3017.4302528346025,92.46631661897018,0.0,0.0
 1(PM-3),2024-12-02,17280,52095710.94012451,1598135.947750057,0,0,0.2535906442502814,8.653580822550452,3014.798086812761,92.48471919849868,0.0,0.0
 1(PM-3),2024-12-03,17280,52032091.989990234,1598382.0351937958,0,0,0.29161385537304346,16.951240491434874,3011.1164346059163,92.49896037001133,0.0,0.0

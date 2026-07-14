@@ -16,6 +16,9 @@ venv/
 .mplconfig/
 **/.mplconfig/
 
+# Ephemeral PDF render/build workspaces.
+/tmp/
+
 # Local credentials
 .env
 .env.*
@@ -30,6 +33,8 @@ secrets*.json
 # Raw telemetry is distributed as a private GitHub Release asset.
 /rtu_data_full.csv
 /rtu_data_full.csv.zip
+/rtu_data_full [0-9]*.csv
+/rtu_data_full [0-9]*.csv.zip
 
 # Large or row-level generated data. Rebuild these from the notebook.
 /eda_outputs/sample_rows.csv
@@ -39,3 +44,30 @@ secrets*.json
 /rtu_efficiency_outputs/anomaly_runs.csv
 /rtu_efficiency_outputs/window_15min.csv
 /rtu_efficiency_outputs/scored_15min_windows.csv
+/rtu_efficiency_outputs/.scan.lock
+/rtu_efficiency_outputs/.analysis.lock
+/rtu_sensitivity_outputs/.sensitivity.lock
+
+# REPORT-001 contains real equipment-level numeric findings. Keep the entire
+# local generation private until repository visibility and release scope are
+# explicitly resolved (SEC-001/LEGAL-001).
+/rtu_change_report_outputs/
+
+# Finder/iCloud conflict copies can append ` 2`, ` 3`, ... to generated files.
+# Keep row-level telemetry copies and generated-build noise out of Git even when
+# that suffix bypasses the canonical filename-specific rules above.
+/rtu_efficiency_outputs/* [0-9]*.csv
+/rtu_efficiency_outputs/* [0-9]*.json
+/rtu_efficiency_outputs/figures/* [0-9]*.png
+/eda_outputs/* [0-9]*.csv
+/eda_outputs/* [0-9]*.json
+/eda_outputs/* [0-9]*.png
+/rtu_sensitivity_outputs/* [0-9]*.csv
+/rtu_sensitivity_outputs/* [0-9]*.json
+/rtu_sensitivity_outputs/* [0-9]*.md
+/dashboard/app/data/* [0-9]*.json
+/ebook_archive/RTU_Energy_Analytics_A_to_Z/editions/* [0-9]*.pdf
+/ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/* [0-9]*.json
+/ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/* [0-9]*.png
+/ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/* [0-9]*.html
+/ebook_archive/RTU_Energy_Analytics_A_to_Z/sources/* [0-9]*.md

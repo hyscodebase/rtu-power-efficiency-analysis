@@ -49,42 +49,43 @@ print(energy_wh)  # 762.5
 
 ### 목표
 
-분석 전에 필요한 컬럼이 모두 있는지 자동으로 검사한다.
+분석 전에 공통 schema v1의 정확한 ordered header와 bounded type probe를 자동으로 검사한다.
 
 ```python
 from pathlib import Path
-import pandas as pd
+from rtu_schema import (
+    DEFAULT_PREFLIGHT_ROWS,
+    RTU_COLUMNS,
+    RTU_SCHEMA_FINGERPRINT,
+    preflight_rtu_csv,
+)
 
 data_path = Path("rtu_data_full.csv")
+report = preflight_rtu_csv(data_path)
 
-required = [
-    "module(equipment)", "timestamp", "localtime", "operation",
-    "voltageR", "voltageS", "voltageT",
-    "voltageRS", "voltageST", "voltageTR",
-    "currentR", "currentS", "currentT",
-    "activePower",
-    "powerFactorR", "powerFactorS", "powerFactorT",
-    "reactivePowerLagging", "accumActiveEnergy",
-]
-
-header = pd.read_csv(data_path, nrows=0).columns.tolist()
-missing = sorted(set(required) - set(header))
-unexpected = sorted(set(header) - set(required))
-
-print("missing:", missing)
-print("unexpected:", unexpected)
-assert not missing
+assert report.columns == RTU_COLUMNS
+assert report.sampled_rows == DEFAULT_PREFLIGHT_ROWS == 4_096
+assert report.schema_fingerprint == RTU_SCHEMA_FINGERPRINT
+print(report.schema_version, report.schema_fingerprint)
 ```
+
+schema v1의 정확한 19열 순서는 다음과 같다. 이 순서에서 벗어나거나 열이 하나라도 추가·누락·중복되면 실패한다.
+
+```text
+module(equipment),timestamp,localtime,operation,voltageR,voltageS,voltageT,voltageRS,voltageST,voltageTR,currentR,currentS,currentT,activePower,powerFactorR,powerFactorS,powerFactorT,reactivePowerLagging,accumActiveEnergy
+```
+
+현재 fingerprint는 `bfbae04acf003693e69b6507ed65e59927ffe8a0e0814b8f29652b1b1c1c61c0`이다.
 
 ### 확장 문제
 
-1. 컬럼 순서가 바뀌어도 검사가 통과하는가?
+1. 컬럼 순서가 바뀌면 어떤 오류로 중단되는가?
 2. `activePower`가 `active_power`로 바뀌면 어떤 결과가 나오는가?
-3. 각 컬럼의 dtype과 예상 단위를 별도 딕셔너리로 관리해 보라.
+3. 4,097번째 행에서 `timestamp`가 숫자가 아니면 preflight와 공통 전 청크 validator는 각각 언제 실패하는가?
 
 ### 해설
 
-컬럼 집합 검사는 순서와 무관하다. 이름이 하나라도 바뀌면 누락과 예상 밖 컬럼에 동시에 나타난다. 운영 파이프라인에서는 스키마 버전, dtype, 단위, 허용 범위를 데이터 계약으로 관리해야 한다.
+preflight는 원본 해시나 전수 scan 전에 header와 선두 4,096개 데이터 행을 검사한다. 논리형과 `localtime` 달력 형식이 맞지 않으면 basename·행·열·오류 종류만 보고하며 절대경로, 원시 행과 설비값은 노출하지 않는다. 그러나 이는 전체 pre-pass가 아니므로 4,097번째 이후도 검증됐다는 뜻은 아니다. 본 scan의 모든 후속 청크를 wide/lossless 형태로 읽고 공통 논리 계약을 검증한 뒤 consumer dtype으로 정규화해야 뒤쪽 schema drift도 fail-closed로 차단된다. 단위와 계측 의미는 이 구조 검사와 별도로 현장 문서에서 확인한다.
 
 ---
 
@@ -96,23 +97,41 @@ assert not missing
 
 ```python
 from collections import Counter
+from pathlib import Path
 import pandas as pd
+from rtu_schema import (
+    build_pandas_read_csv_options,
+    preflight_rtu_csv,
+    validate_and_normalize_rtu_frame,
+)
 
 rows = 0
 module_counts = Counter()
+data_path = Path("rtu_data_full.csv")
+preflight_rtu_csv(data_path)
 
-for chunk_no, chunk in enumerate(
-    pd.read_csv(
-        "rtu_data_full.csv",
-        usecols=["module(equipment)", "activePower"],
-        chunksize=600_000,
-    ),
-    start=1,
-):
-    rows += len(chunk)
-    module_counts.update(chunk["module(equipment)"].value_counts().to_dict())
-    if chunk_no % 5 == 0:
-        print(chunk_no, f"{rows:,}")
+selected_columns = ["module(equipment)", "activePower"]
+
+with pd.read_csv(
+    data_path,
+    chunksize=600_000,
+    **build_pandas_read_csv_options(),
+) as reader:
+    for chunk_no, raw in enumerate(reader, start=1):
+        chunk = validate_and_normalize_rtu_frame(
+            raw,
+            module_dtype="category",
+            float_dtype="float32",
+            source_name=data_path.name,
+            row_offset=rows,
+        )
+        rows += len(chunk)
+        selected = chunk[selected_columns]
+        module_counts.update(
+            selected["module(equipment)"].value_counts().to_dict()
+        )
+        if chunk_no % 5 == 0:
+            print(chunk_no, f"{rows:,}")
 
 print(f"total rows: {rows:,}")
 print(module_counts)
@@ -120,8 +139,8 @@ print(module_counts)
 
 ### 생각해 볼 점
 
-- 필요한 컬럼만 `usecols`로 읽으면 메모리와 파싱 시간을 줄일 수 있다.
-- dtype을 지정하면 메모리를 더 줄이고 잘못된 형식을 조기에 발견할 수 있다.
+- exact 19열 계약을 우회하지 않도록 원본은 전 열을 검증하고 필요한 열은 그 뒤 선택한다.
+- wide parse 뒤 명시적 범위·유한성 검증을 마친 다음 dtype을 좁혀야 한다.
 - 청크별 평균을 단순 평균하면 청크 크기가 다를 때 편향된다.
 
 ### 올바른 전체 평균
@@ -130,14 +149,25 @@ print(module_counts)
 total_sum = 0.0
 total_count = 0
 
-for chunk in pd.read_csv(
-    "rtu_data_full.csv",
-    usecols=["activePower"],
+preflight_rtu_csv(data_path)
+row_offset = 0
+with pd.read_csv(
+    data_path,
     chunksize=600_000,
-):
-    values = pd.to_numeric(chunk["activePower"], errors="coerce")
-    total_sum += values.sum()
-    total_count += values.count()
+    **build_pandas_read_csv_options(),
+) as reader:
+    for raw in reader:
+        chunk = validate_and_normalize_rtu_frame(
+            raw,
+            module_dtype="category",
+            float_dtype="float32",
+            source_name=data_path.name,
+            row_offset=row_offset,
+        )
+        row_offset += len(chunk)
+        values = chunk["activePower"].astype("float64")
+        total_sum += values.sum()
+        total_count += values.count()
 
 overall_mean = total_sum / total_count
 ```
@@ -154,9 +184,27 @@ overall_mean = total_sum / total_count
 
 ```python
 import pandas as pd
+from pathlib import Path
+from rtu_schema import (
+    build_pandas_read_csv_options,
+    preflight_rtu_csv,
+    validate_and_normalize_rtu_frame,
+)
 
 cols = ["module(equipment)", "timestamp", "localtime"]
-sample = pd.read_csv("rtu_data_full.csv", usecols=cols, nrows=3_000_000)
+data_path = Path("rtu_data_full.csv")
+preflight_rtu_csv(data_path)
+raw_sample = pd.read_csv(
+    data_path,
+    nrows=3_000_000,
+    **build_pandas_read_csv_options(),
+)
+sample = validate_and_normalize_rtu_frame(
+    raw_sample,
+    module_dtype="category",
+    float_dtype="float32",
+    source_name=data_path.name,
+)[cols]
 
 sample["timestamp_diff_ms"] = (
     sample.groupby("module(equipment)")["timestamp"].diff()
@@ -180,7 +228,7 @@ sample["local_datetime"] = pd.to_datetime(
 
 ### 해설
 
-이 데이터의 `timestamp`는 2025-03-09 03:00에 설비별로 -3,595,000ms 역행한다. 서울 시간대의 실제 DST 원인이라고 단정할 수는 없다. 관측되는 것은 DST와 유사한 한 시간 역행 패턴이며, 생성 로직과 timezone 처리를 확인해야 한다.
+이 데이터에서 `timestamp-localtime` 오프셋은 +8시간 22,042,800행과 +7시간 11,653,213행이며, 2025-03-09 03:00 `localtime` 경계에서 바뀐다. 이때 `timestamp`는 설비별로 -3,595,000ms, 총 13회 역행한다. 특정 시간대나 실제 DST 원인이라고 단정하지 않는다. 현재 `localtime`은 timezone-naive 달력축, `timestamp`는 보존할 품질 필드다. 인접 `(설비, timestamp)` 중복은 0건이지만 비인접 중복 키는 9,360개로 추정되므로 `drop_duplicates`나 `DISTINCT`로 행을 조용히 제거하지 않는다.
 
 ---
 
@@ -225,6 +273,8 @@ print(df[[
     "line_voltage_unbalance", "i2_loss_proxy",
 ]].describe())
 ```
+
+`pf_pq`는 `activePower`와 `reactivePowerLagging`의 단위·배율이 호환된다는 가설 아래 계산하는 진단 비율이다. 현장 단위가 확인되기 전에는 물리적 역률의 독립 검증값으로 확정하지 않는다.
 
 ### 검산 질문
 
@@ -343,6 +393,10 @@ anomalies = pd.read_csv(
     "rtu_efficiency_outputs/row_level_anomalies.csv",
     parse_dates=["local_datetime"],
 )
+
+# 임계값을 바꿔 재실행했다면 scan_metadata.json의
+# row_anomaly_cache.truncated를 먼저 확인한다. true이면 아래 run은
+# 보존된 source-order head 범위의 상세 결과다.
 
 flagged = anomalies.loc[anomalies["low_pf_flag"]].copy()
 flagged = flagged.sort_values(["module(equipment)", "local_datetime"])
@@ -464,6 +518,8 @@ print("top-100 overlap:", overlap)
 | 에너지 | E | Wh | `E=P×time` |
 | 역률 | PF | 무차원 또는 % | `PF=P/S` |
 
+이 표와 아래 공식은 단위가 확인된 일반 전기공학 치트시트다. 사례 데이터의 기본 모드는 `activePower`와 `accumActiveEnergy`를 native 값으로 유지하고 SI 에너지 변환과 계수기-적분 비교를 하지 않는다.
+
 ## A.2 핵심 공식
 
 ```text
@@ -473,7 +529,7 @@ print("top-100 overlap:", overlap)
 P/Q 역률               PF = P / sqrt(P² + Q²)
 평형 3상 유효전력       P = sqrt(3) × V_LL × I_L × PF
 에너지                 Wh = W × hour
-5초 적분               Wh = sum(P_i × 5 / 3600)
+5초 인접구간 적분       Wh = sum(i=1..N-1, P_i × 5 / 3600)
 전류 불평형            100 × max(|I_i-I_mean|) / I_mean
 선간전압 불평형        100 × max(|V_LL,i-V_LL,mean|) / V_LL,mean
 I² 손실 프록시         100 × [sum(I_i²)/(3×I_mean²)-1]
@@ -504,16 +560,16 @@ SEC                    에너지 / 생산량
 | 컬럼 | 역할 | 이 프로젝트의 처리 | 주의점 |
 |---|---|---|---|
 | `module(equipment)` | 설비 식별 | 그룹 키 | 상·하위 계량점 여부 확인 |
-| `timestamp` | epoch ms 추정 | 품질 검사만 사용 | 2025-03-09 역행과 중복 키 |
-| `localtime` | 로컬 문자열 시각 | 기준 시간축 | `%Y%m%d%H%M%S` 파싱 |
+| `timestamp` | epoch ms 품질 필드 | 원값·오프셋·rollback 보존 | +8h/+7h, 13건 rollback, 비인접 중복 추정 |
+| `localtime` | timezone-naive 로컬 문자열 시각 | 현재 달력축 | `%Y%m%d%H%M%S` 파싱, 절대시각 아님 |
 | `operation` | 상태 코드 | 분포 확인 | 전 행 1, 의미 사전 필요 |
 | `voltageR/S/T` | 상전압 | 평균, 저전압 플래그, VI PF | 기준점·결선 확인 |
 | `voltageRS/ST/TR` | 선간전압 | 불평형 계산 | 상전압 파생값인지 검증 |
 | `currentR/S/T` | 상전류 | 평균, 불평형, I² 프록시 | CT 비율·극성 확인 |
-| `activePower` | 유효전력 | 평균·적분·기준선 | W 추정, 합계/상평균 정의 확인 |
+| `activePower` | 유효전력 태그 | native 평균·시간 누적·기준선 | 기본 단위 미확정, 확인 전 W/kW 변환 금지 |
 | `powerFactorR/S/T` | 상별 PF | 단순평균 플래그, VI 가중 평균 | 0~100 스케일, 생성식 불일치 |
 | `reactivePowerLagging` | 지상 무효전력 | Q/P, P/Q PF | var 단위와 부호 정의 확인 |
-| `accumActiveEnergy` | 누적 유효에너지 | 설비별 마지막-처음 | Wh 추정, reset/rollover 확인 |
+| `accumActiveEnergy` | 누적 유효에너지 태그 | native 마지막-처음 | 기본 단위 미확정, 확인 전 Wh/kWh 변환·적분 비교 금지 |
 
 ---
 
@@ -523,16 +579,16 @@ SEC                    에너지 / 생산량
 |---|---|---|
 | `window_15min.csv` | 전수 15분 집계 캐시 | 데이터 분석가 |
 | `balanced_sample.csv` | 설비별 균형 표본 | 입문 실습·분포 시각화 |
-| `row_level_anomalies.csv` | 저역률·저전압 원시행 | 현장 대조 |
+| `row_level_anomalies.csv` | 저역률·저전압 원시행, 최대 100,000행; metadata의 `truncated` 확인 | 현장 대조 |
 | `timestamp_anomalies.csv` | 시간 역행 지점 | 데이터 엔지니어 |
 | `module_diagnostic_summary.csv` | 설비별 KPI·노출률 | 운영 관리자 |
-| `meter_consistency_summary.csv` | 계측식 교차검증 | 계측 담당자 |
-| `anomaly_runs.csv` | 모든 원시 run | 상세 조사 |
-| `anomaly_run_summary.csv` | run 요약 | 보고서 |
+| `meter_consistency_summary.csv` | 단위 독립 PF 관계 진단; 계수기-적분 비교는 confirmed 모드만 | 계측 담당자 |
+| `anomaly_runs.csv` | 보존된 이상행의 run; 현재 정식 결과는 미절단 | 상세 조사 |
+| `anomaly_run_summary.csv` | run 요약과 source 보존·절단 상태 | 보고서 |
 | `monthly_anomaly_exposure.csv` | 월별 노출률 | 추세 확인 |
 | `scored_15min_windows.csv` | 모든 window 점수 | 모델 개발 |
 | `top_risk_windows.csv` | 최고 위험 후보 | 점검 우선순위 |
-| `top_relative_excess_windows.csv` | 상대 초과전력 후보 | 에너지 조사 |
+| `top_relative_excess_windows.csv` | 상대 초과 `activePower` native 후보 | 부하 패턴 조사 |
 | `persistent_15min_episodes.csv` | 연속 watch 구간 | 운영 검토 |
 | `daily_equipment_metrics.csv` | 설비별 일 KPI | 장기 추세 |
 | `early_vs_late_30day.csv` | 첫·마지막 30일 비교 | 요약 보고 |
@@ -544,15 +600,19 @@ SEC                    에너지 / 생산량
 ## 입력과 스키마
 
 - [ ] 원본 파일 경로와 버전을 기록했다.
-- [ ] 필수 컬럼과 dtype을 검증했다.
+- [ ] schema v1의 정확한 19열 ordered header와 선두 4,096행 preflight를 통과했다.
+- [ ] preflight 이후 모든 원본 청크를 wide parse하고 공통 계약을 검증한 뒤 dtype을 정규화했다.
 - [ ] 단위와 계측 정의를 데이터 사전에서 확인했다.
+- [ ] 미확정 단위는 native로 보존하고 SI 변환·계수기-적분 비교를 비활성화했다.
 - [ ] 설비 식별자와 상·하위 계측 관계를 확인했다.
 
 ## 시간
 
 - [ ] timezone과 epoch 단위를 확인했다.
+- [ ] `timestamp-localtime` 오프셋 변화와 rollback을 별도 품질 필드로 보존했다.
 - [ ] 설비별 단조 증가 여부를 확인했다.
 - [ ] 중복 키를 인접 중복과 전체 중복으로 나누어 검사했다.
+- [ ] 시간 provenance 확인 전 `timestamp` 충돌 행을 조용히 제거하지 않았다.
 - [ ] 누락 간격과 불규칙 샘플링을 확인했다.
 - [ ] 집계 기준의 closed/label/origin을 기록했다.
 
@@ -577,7 +637,7 @@ SEC                    에너지 / 생산량
 ## 보고와 운영
 
 - [ ] 결과 문장에 분모와 기간을 포함했다.
-- [ ] 상대 초과에너지를 절감량으로 표현하지 않았다.
+- [ ] native 시간 누적값을 단위 확인 전 에너지로, 생산량 확인 전 절감량으로 표현하지 않았다.
 - [ ] 이중계상 가능한 설비 에너지를 합산하지 않았다.
 - [ ] 현장 검증 항목과 담당자를 지정했다.
 - [ ] 규칙·코드·데이터 버전을 보존했다.
@@ -649,40 +709,40 @@ SEC                    에너지 / 생산량
 아래 자료는 개념을 확장하기 위한 공식·1차 출처다. 이 책은 내용을 그대로 복제하지 않고 RTU 프로젝트에 맞게 재구성했다.
 
 1. NIST/SEMATECH, **Exploratory Data Analysis**  
-   https://www.itl.nist.gov/div898/handbook/eda/eda_d.htm
+   <https://www.itl.nist.gov/div898/handbook/eda/eda_d.htm>
 
 2. NIST/SEMATECH, **What is EDA?**  
-   https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm
+   <https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm>
 
 3. NIST/SEMATECH, **Measures of Scale**, MAD와 강건 산포 설명  
-   https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm
+   <https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm>
 
 4. NIST/SEMATECH, **Detection of Outliers**, 수정 z-score와 MAD  
-   https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+   <https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm>
 
 5. NIST SP 800-82 Rev. 3, **Guide to Operational Technology Security**  
-   https://csrc.nist.gov/pubs/sp/800/82/r3/final
+   <https://csrc.nist.gov/pubs/sp/800/82/r3/final>
 
 6. pandas, **read_csv API**, `chunksize`와 `TextFileReader`  
-   https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html
+   <https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html>
 
 7. pandas, **Time Series / Date Functionality**, resampling  
-   https://pandas.pydata.org/docs/user_guide/timeseries.html
+   <https://pandas.pydata.org/docs/user_guide/timeseries.html>
 
 8. pandas, **Group by: split-apply-combine**  
-   https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html
+   <https://pandas.pydata.org/pandas-docs/stable/user_guide/groupby.html>
 
 9. NumPy, **Statistics Reference**  
-   https://numpy.org/doc/stable/reference/routines.statistics.html
+   <https://numpy.org/doc/stable/reference/routines.statistics.html>
 
 10. U.S. Department of Energy, **Reducing Power Factor Cost**  
-    https://www.energy.gov/sites/prod/files/2014/04/f15/mc60405.pdf
+    <https://www.energy.gov/sites/prod/files/2014/04/f15/mc60405.pdf>
 
 11. U.S. Department of Energy, **Eliminate Voltage Unbalance**  
-    https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf
+    <https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf>
 
 12. U.S. Department of Energy, **Improving Motor and Drive System Performance**  
-    https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_sourcebook_web.pdf
+    <https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_sourcebook_web.pdf>
 
 ## 프로젝트 내부 자료
 

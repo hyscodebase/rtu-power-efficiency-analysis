@@ -81,7 +81,7 @@ severe_voltage_flag = (세 상전압 중 최솟값 < 198 V)
 
 ---
 
-## 24장. 상대 초과 소비를 계산하는 법
+## 24장. 상대 초과 `activePower`를 계산하는 법
 
 ### 24.1 왜 단순 평균 비교가 위험한가
 
@@ -109,31 +109,33 @@ upper = median + 2 × robust_scale
 관측 평균전력이 `upper`보다 클 때 초과 부분만 남긴다.
 
 ```text
-relative_excess_power = max(observed_power - upper, 0)
-relative_excess_energy = relative_excess_power × window_duration_hours
+relative_excess_active_power_native = max(observed_power - upper, 0)
+relative_excess_active_power_time_native_hours = relative_excess_active_power_native × window_duration_hours
 ```
+
+사례 데이터의 `activePower` 현장 단위는 확인되지 않았다. 따라서 기본 `unconfirmed/native` 모드는 위 두 값을 native unit과 native-unit-hours로 표시하며 에너지라고 부르지 않는다. 현장 문서로 `activePower=W`와 변환 배율을 확인한 명시적 confirmed 모드에서만 W/Wh/kWh로 변환한다.
 
 ### 24.3 계산 예제
 
 13번 3호기의 어느 15분 구간이 다음과 같다고 하자.
 
 ```text
-관측 평균전력 = 3,256.84 W
-기준 상한 = 3,091.44 W
+관측 activePower 평균 = 3,256.84 native unit
+기준 상한 = 3,091.44 native unit
 window 시간 = 0.25 h
 ```
 
-그러면 상대 초과전력은 약 165.40W이고 상대 초과에너지는 다음과 같다.
+그러면 상대 초과 `activePower`는 약 165.40 native unit이고 시간 누적값은 다음과 같다.
 
 ```text
-165.40 W × 0.25 h = 41.35 Wh
+165.40 native unit × 0.25 h = 41.35 native-unit-hours
 ```
 
-이 41.35Wh는 보장 절감량이 아니다. 그 시간에 생산량이 더 많았거나 기동 과정이 있었을 수 있다. 정확한 의미는 “평소 같은 요일·시간대의 강건 상한보다 전력이 높았던 정도”다.
+기본 모드의 41.35는 Wh가 아니다. `activePower=W`와 배율 1을 확인한 경우에만 수치상 41.35Wh로 변환할 수 있으며, 그 경우에도 보장 절감량이 아니다. 그 시간에 생산량이 더 많았거나 기동 과정이 있었을 수 있다. 정확한 의미는 “평소 같은 요일·시간대의 강건 상한보다 `activePower`가 높았던 정도”다.
 
-### 24.4 초과에너지를 절감액으로 바꾸기 전에 필요한 것
+### 24.4 시간 누적값을 에너지·절감액으로 바꾸기 전에 필요한 것
 
-상대 초과에너지를 실제 절감 기회로 해석하려면 최소한 다음 정보가 필요하다.
+native 시간 누적값을 물리적 에너지와 실제 절감 기회로 해석하려면 최소한 현장 단위·배율과 다음 정보가 필요하다.
 
 - 같은 시간의 생산량 또는 처리량
 - 제품·레시피·배치 정보
@@ -150,13 +152,13 @@ window 시간 = 0.25 h
 
 ### 24장 요약
 
-상대 초과에너지는 운영 패턴을 일부 반영한 조사 지표다. 생산량을 보정하지 않았으므로 낭비량, 절감 가능량, 비용 절감액으로 직접 해석하면 안 된다.
+상대 초과 native 시간 누적값은 운영 패턴을 일부 반영한 조사 지표다. 단위와 생산량을 확인하지 않았으므로 에너지, 낭비량, 절감 가능량, 비용 절감액으로 직접 해석하면 안 된다.
 
 ### 확인 문제
 
-1. 상한 3,100W, 관측 3,220W, 시간 15분이면 상대 초과에너지는 얼마인가?
+1. 단위가 확인된 가상 예제에서 상한 3,100W, 관측 3,220W, 시간 15분이면 상대 초과에너지는 얼마인가?
 2. hour-of-week 기준선이 전체 평균보다 나은 이유는 무엇인가?
-3. 상대 초과에너지가 0인데 전력 품질 위험 점수는 높을 수 있는가? 이유를 설명하라.
+3. 상대 초과 native 시간 누적값이 0인데 전력 품질 위험 점수는 높을 수 있는가? 이유를 설명하라.
 
 ---
 
@@ -229,13 +231,13 @@ p99 = 0.847
 
 ```text
 diagnostic_risk_score = 1.5404
-active_power_mean = 3,036.50 W
+active_power_mean = 3,036.50 native unit
 VI weighted PF = 90.72%
 raw low-PF exposure = 5.0%
-relative excess energy = 0 Wh
+relative excess activePower-time = 0 native-unit-hours
 ```
 
-이 구간은 전력 품질 측면의 후보지만 같은 시간대 기준으로 유효전력이 유의하게 높지는 않다. 위험 점수와 초과소비가 서로 다른 질문에 답한다는 좋은 예다.
+이 구간은 전력 품질 측면의 후보지만 같은 시간대 기준으로 `activePower`가 유의하게 높지는 않다. 위험 점수와 상대 초과 native 시간 누적값이 서로 다른 질문에 답한다는 좋은 예다.
 
 ### 25장 요약
 
@@ -246,7 +248,7 @@ relative excess energy = 0 Wh
 1. PF z값의 방향을 바꾸는 이유는 무엇인가?
 2. 각 성분을 6에서 자르는 이유는 무엇인가?
 3. p95를 절대 고장 기준으로 사용할 수 없는 이유를 설명하라.
-4. 최고 위험 구간의 초과에너지가 0이라는 사실은 무엇을 시사하는가?
+4. 최고 위험 구간의 상대 초과 native 시간 누적값이 0이라는 사실은 무엇을 시사하는가?
 
 ---
 
@@ -266,12 +268,12 @@ relative excess energy = 0 Wh
 
 ### 26.2 행 수×5초와 end-start의 차이
 
-5초 시각 `10:00:00`, `10:00:05`, `10:00:10`에 세 행이 있다고 하자.
+5초 `localtime` 달력축 시각 `10:00:00`, `10:00:05`, `10:00:10`에 세 행이 있다고 하자.
 
-- 첫 timestamp와 마지막 timestamp의 차이: 10초
+- 첫 `localtime`과 마지막 `localtime`의 차이: 10초
 - 각 표본이 대표하는 간격을 합친 노출시간: `3 × 5 = 15초`
 
-프로젝트의 `duration_seconds`는 두 번째 정의인 `행 수 × 5초`다. 따라서 “15초 동안 세 개의 표본이 있었다”라고 읽어야 하며, timestamp 경과시간과 구분해야 한다.
+프로젝트의 `duration_seconds`는 두 번째 정의인 `행 수 × 5초`다. 따라서 “15초 동안 세 개의 표본이 있었다”라고 읽어야 하며, `localtime` 경과시간과 구분해야 한다. rollback 경계를 지나는 지속시간에 `timestamp` 차이를 직접 사용하지 않는다.
 
 ### 26.3 실제 원시 run 결과
 
@@ -389,29 +391,57 @@ PF change (percentage point) = late PF - early PF
 
 ### 28.2 재현 순서
 
-1. 파일 존재와 19개 필수 컬럼을 검증한다.
-2. dtype을 지정하고 600,000행 청크로 읽는다.
+Notebook 없이 scan/cache→점수·요약→검증→11개 결과표 export를 재현할 때는 다음 full-pipeline CLI를 기준 경로로 사용한다.
+
+```bash
+python3 -m rtu_efficiency_analysis \
+  --data-path rtu_data_full.csv \
+  --output-dir rtu_efficiency_outputs
+```
+
+scanner 단계의 네 cache artifact만 만들거나 검사하려면 다음 scan-only CLI를 사용한다. 이 명령은 downstream 분석 11표를 export하지 않는다.
+
+```bash
+python3 -m rtu_efficiency_scan \
+  --data-path rtu_data_full.csv \
+  --output-dir rtu_efficiency_outputs
+```
+
+두 CLI 모두 원본 해시와 전수 scan 전에 `rtu_schema.py` schema v1 preflight를 공유한다. `module(equipment)`부터 `accumActiveEnergy`까지 19개 header의 정확한 순서와 추가 열 없음, 선두 4,096행의 논리형·`localtime` 달력값을 검사하며 fingerprint는 `bfbae04acf003693e69b6507ed65e59927ffe8a0e0814b8f29652b1b1c1c61c0`이다. 실패 메시지는 basename·행·열·오류 종류만 담고 경로와 원시 계측값은 숨긴다. 이 bounded probe는 전체 pre-pass가 아니므로 본 scan의 모든 600,000행 청크를 wide dtype으로 읽어 전체 논리 계약을 검증한 뒤 consumer dtype으로 정규화한다.
+
+1. schema v1의 정확한 19열 ordered header와 선두 4,096행 preflight를 통과시킨다.
+2. 원본 지문을 계산하고, 600,000행 청크를 wide dtype으로 읽어 검증한 뒤 분석 dtype으로 정규화한다.
 3. 원시 품질 카운터와 설비별 상태를 누적한다.
 4. 파생 전기 지표와 원시 이상 플래그를 계산한다.
 5. 15분 합계·최솟값·최댓값·노출 카운트를 만든다.
 6. 청크 경계에 걸친 15분 window를 다시 합친다.
 7. 80% coverage를 적용한다.
-8. 설비 균형 표본과 이상 원시행을 저장한다.
-9. 물리 일관성, 설비 노출, run, 기준선, 점수를 계산한다.
-10. 결과 CSV와 그래프를 저장하고 assertion을 실행한다.
+8. 설비 균형 표본을 저장하고, 이상 원시행은 전체 일치 건수를 세면서 source 순서 최대 100,000행을 원자적 CSV로 제한 저장한다.
+9. 공통 post-scan API가 물리 일관성, 설비 노출, run, 기준선, 점수와 일별 추세를 계산한다.
+10. 같은 출력 폴더의 `.analysis.lock`을 배타적으로 획득하고 기존 `analysis_metadata.json`을 제거한 뒤, 11개 결과 CSV를 원자적으로 저장한다. 모든 파일이 성공한 경우에만 metadata를 마지막 commit marker로 다시 기록하고, Notebook은 같은 결과로 표와 그래프만 표현한다. 계수기-적분 assertion은 단위·배율을 확인한 모드에서만 실행한다.
+
+full-pipeline CLI의 진행 로그는 표준 오류로 나가고, 표준 출력에는 행·window·표 수, cache/scan 출처와 fingerprint를 담은 privacy-safe JSON 한 건만 남는다. 원본 경로나 설비명은 이 요약에 포함하지 않는다. 원본부터 강제로 다시 읽어야 할 때는 두 CLI 중 실행할 명령에 `--force-rescan`을 추가한다.
 
 ### 28.3 캐시의 역할
 
-원본 스캔은 약 74초가 걸렸다. 원본 파일 크기, 수정시각, window 설정, 캐시 버전이 같으면 다음 실행은 가공 결과를 읽는다. 캐시는 속도를 높이지만 오래된 결과를 숨길 수 있으므로 조건을 명시적으로 비교해야 한다.
+현재 v9 schema/code 계약의 원본 스캔은 전 청크 wide-parse 검증과 canonical cache reload를 포함해 285.2초, 검증된 scan-only cache hit는 3.22초가 걸렸다. 원본 SHA-256, 전체 typed 분석 설정, generator 코드 해시, 실행 환경, cache schema·코드 버전과 네 CSV의 행 수·byte·SHA-256이 모두 같을 때만 다음 실행이 가공 결과를 읽는다. 각 CSV는 sibling temp에서 fsync 후 원자적으로 승격하고 metadata를 마지막 commit marker로 저장한다. 강제 scan과 cache hit은 같은 커밋 CSV를 다시 읽은 표현을 downstream에 넘기므로 11개 후속 CSV도 실행 경로에 따라 달라지지 않는다. 캐시는 속도를 높이지만 오래되거나 부분 생성된 결과를 숨길 수 있으므로 이 조건을 명시적으로 비교해야 한다.
+
+원본 cache와 downstream 결과의 수명은 분리한다. scan fingerprint가 유효하면 점수·요약 코드를 바꿔도 원본을 다시 읽지 않고 post-scan 결과만 재생성한다. 별도 `analysis_metadata.json`이 scan fingerprint·네 cache artifact, downstream 코드/설정·단위·실행 환경과 11개 결과 해시를 묶으므로, 어느 단계가 바뀌었는지 추적할 수 있다.
+
+동일 출력 폴더의 downstream writer는 `.analysis.lock`으로 직렬화한다. lock을 얻은 실행은 기존 `analysis_metadata.json`을 먼저 제거하고 11개 CSV를 각각 sibling temp에서 fsync 후 원자적으로 교체한 다음 metadata를 마지막에 기록한다. 도중에 실패하면 commit marker가 없는 상태가 남으므로 새·옛 CSV의 혼합 세대를 정상 결과로 오인하지 않는다.
 
 ### 28.4 재현성 체크
 
 - 랜덤 표본 seed 고정
 - threshold와 가중치 한곳에 정의
 - 원본 파일 크기와 수정시각 저장
-- 사용한 localtime 파싱 형식 기록
+- timezone-naive `localtime`을 달력축으로 썼음을 기록
+- `timestamp-localtime` +8h/+7h 오프셋, 13건 rollback과 추정 비인접 중복을 품질 metadata에 보존
+- `timestamp` 중복 행을 조용히 제거하지 않음
 - 결과에 cache version 기록
 - 중간 산출물을 CSV로 저장
+- 동일 출력 폴더의 downstream writer를 배타적 lock으로 직렬화
+- 11개 결과표 성공 뒤 `analysis_metadata.json`을 마지막 commit marker로 기록
 - 모든 핵심 조건을 assertion으로 검증
 
 ### 28장 요약
@@ -603,7 +633,7 @@ phase PF 변화가 이 P-VI 관계에 반영되지 않는다. 이는 센서 정�
 | 설비 | ID와 현장 명칭 |
 | 후보 시각 | localtime과 원 timestamp |
 | 분석 규칙 | 사용한 threshold와 버전 |
-| RTU 값 | P, Q, PF, V, I, energy |
+| RTU 값 | native `activePower`·`accumActiveEnergy`, Q/PF/V/I와 확인된 단위·배율 |
 | 원계기 값 | 사진 또는 원본 로그 |
 | 운전 상태 | 기동/운전/대기/정지 |
 | 생산 정보 | 제품, 처리량, 배치 |

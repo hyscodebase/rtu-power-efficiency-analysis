@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "analysis_code_version": "rtu-efficiency-post-scan-v1",
+  "generated_at_utc": "2026-07-14T04:08:29Z",
+  "git": {
+    "available": true,
+    "commit_sha": "7cbe02b4ac847079c6e1ab1e5677fa4c9d72dc84",
+    "dirty": true
+  },
+  "runtime": {
+    "python": "3.13.7",
+    "packages": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.2"
+    }
+  },
+  "source": {
+    "file_name": "rtu_data_full.csv",
+    "size_bytes": 4909245995,
+    "sha256": "3b4e1ff2125ca64612837530a8612fa7f044f398e508e00026097fc788d0dce5"
+  },
+  "scan_provenance": {
+    "schema_version": 1,
+    "generated_at_utc": "2026-07-14T03:43:12Z",
+    "git": {
+      "available": true,
+      "commit_sha": "7cbe02b4ac847079c6e1ab1e5677fa4c9d72dc84",
+      "dirty": true
+    },
+    "source": {
+      "file_name": "rtu_data_full.csv",
+      "size_bytes": 4909245995,
+      "sha256": "3b4e1ff2125ca64612837530a8612fa7f044f398e508e00026097fc788d0dce5"
+    },
+    "generator": {
+      "version": "rtu-efficiency-scan-module-cli-v2",
+      "code_sha256": "3e7c47a7a8398d52b5e2aac0a36f7edbfefb45406da244a0bfb46c2de50ffa23",
+      "files": [
+        {
+          "path": "rtu_cache.py",
+          "sha256": "c300b5f15a391097abc8775e25561aac2923ba757217067a9c1cce0a2b7ae46e"
+        },
+        {
+          "path": "rtu_efficiency.py",
+          "sha256": "73fb509be274de73979608f0fe898c16b67696f314cb0061d71520c1c70366a2"
+        },
+        {
+          "path": "rtu_efficiency_scan.py",
+          "sha256": "304ce096c4fbff0443a16c7284ae869b3fc39aca802cc895c8b8a4fd71df6c2f"
+        },
+        {
+          "path": "rtu_provenance.py",
+          "sha256": "596b288c674764658b29e3067d7a11351cd883fa0aa558085a739699249a4817"
+        },
+        {
+          "path": "rtu_schema.py",
+          "sha256": "b84421c13f189e1649d0a96e1c2e0ec76aa2baaea43071872cf8bde355b32f2e"
+        },
+        {
+          "path": "rtu_units.py",
+          "sha256": "6837e67ec528869f638967317b1eb11b970498ad8c27742bce8e8e8b5ddf51ec"
+        }
+      ]
+    },
+    "analysis_parameters": {
+      "analysis_code_sha256": {
+        "rtu_cache.py": "c300b5f15a391097abc8775e25561aac2923ba757217067a9c1cce0a2b7ae46e",
+        "rtu_efficiency.py": "73fb509be274de73979608f0fe898c16b67696f314cb0061d71520c1c70366a2",
+        "rtu_efficiency_scan.py": "304ce096c4fbff0443a16c7284ae869b3fc39aca802cc895c8b8a4fd71df6c2f",
+        "rtu_provenance.py": "596b288c674764658b29e3067d7a11351cd883fa0aa558085a739699249a4817",
+        "rtu_schema.py": "b84421c13f189e1649d0a96e1c2e0ec76aa2baaea43071872cf8bde355b32f2e",
+        "rtu_units.py": "6837e67ec528869f638967317b1eb11b970498ad8c27742bce8e8e8b5ddf51ec"
+      },
+      "chunksize": 600000,
+      "expected_interval_seconds": 5,
+      "min_window_coverage": 0.8,
+      "parse_dtypes": {
+        "accumActiveEnergy": "string",
+        "activePower": "float64",
+        "currentR": "float64",
+        "currentS": "float64",
+        "currentT": "float64",
+        "localtime": "string",
+        "module(equipment)": "string",
+        "operation": "string",
+        "powerFactorR": "float64",
+        "powerFactorS": "float64",
+        "powerFactorT": "float64",
+        "reactivePowerLagging": "float64",
+        "timestamp": "string",
+        "voltageR": "float64",
+        "voltageRS": "float64",
+        "voltageS": "float64",
+        "voltageST": "float64",
+        "voltageT": "float64",
+        "voltageTR": "float64"
+      },
+      "power_integration": {
+        "axis": "localtime",
+        "cadence_policy": "exact_only",
+        "method": "left_rectangle"
+      },
+      "random_seed": 42,
+      "raw_reader_options": {
+        "encoding": "utf-8",
+        "engine": "python",
+        "keep_default_na": false,
+        "na_values": {
+          "activePower": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "currentR": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "currentS": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "currentT": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "powerFactorR": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "powerFactorS": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "powerFactorT": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "reactivePowerLagging": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageR": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageRS": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageS": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageST": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageT": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ],
+          "voltageTR": [
+            "",
+            "#N/A",
+            "#N/A N/A",
+            "#NA",
+            "-1.#IND",
+            "-1.#QNAN",
+            "-NaN",
+            "-nan",
+            "1.#IND",
+            "1.#QNAN",
+            "<NA>",
+            "N/A",
+            "NA",
+            "NULL",
+            "NaN",
+            "None",
+            "n/a",
+            "nan",
+            "null"
+          ]
+        },
+        "on_bad_lines": "error",
+        "skip_blank_lines": false
+      },
+      "raw_schema": {
+        "columns": [
+          "module(equipment)",
+          "timestamp",
+          "localtime",
+          "operation",
+          "voltageR",
+          "voltageS",
+          "voltageT",
+          "voltageRS",
+          "voltageST",
+          "voltageTR",
+          "currentR",
+          "currentS",
+          "currentT",
+          "activePower",
+          "powerFactorR",
+          "powerFactorS",
+          "powerFactorT",
+          "reactivePowerLagging",
+          "accumActiveEnergy"
+        ],
+        "full_scan_policy": {
+          "consumer_normalization": {
+            "floats": "consumer_float32_or_float64",
+            "module": "consumer_string_or_category",
+            "operation": "int8",
+            "other_integers": "int64"
+          },
+          "float_parse": "float64_then_finite_shared_float32_range",
+          "integer_parse": "string_then_ascii_integer_and_exact_range",
+          "localtime_validation": "14_ascii_digits_and_valid_calendar_value"
+        },
+        "header_policy": "exact_order_no_missing_no_extra",
+        "later_rows": "wide_parse_validate_then_normalize_each_chunk",
+        "localtime_format": "%Y%m%d%H%M%S (year 1000-9999)",
+        "logical_types": {
+          "accumActiveEnergy": "int64",
+          "activePower": "nullable_finite_float32_compatible",
+          "currentR": "nullable_finite_float32_compatible",
+          "currentS": "nullable_finite_float32_compatible",
+          "currentT": "nullable_finite_float32_compatible",
+          "localtime": "int64",
+          "module(equipment)": "required_text",
+          "operation": "int8",
+          "powerFactorR": "nullable_finite_float32_compatible",
+          "powerFactorS": "nullable_finite_float32_compatible",
+          "powerFactorT": "nullable_finite_float32_compatible",
+          "reactivePowerLagging": "nullable_finite_float32_compatible",
+          "timestamp": "int64",
+          "voltageR": "nullable_finite_float32_compatible",
+          "voltageRS": "nullable_finite_float32_compatible",
+          "voltageS": "nullable_finite_float32_compatible",
+          "voltageST": "nullable_finite_float32_compatible",
+          "voltageT": "nullable_finite_float32_compatible",
+          "voltageTR": "nullable_finite_float32_compatible"
+        },
+        "nullable_tokens": [
+          "",
+          "#N/A",
+          "#N/A N/A",
+          "#NA",
+          "-1.#IND",
+          "-1.#QNAN",
+          "-NaN",
+          "-nan",
+          "1.#IND",
+          "1.#QNAN",
+          "<NA>",
+          "N/A",
+          "NA",
+          "NULL",
+          "NaN",
+          "None",
+          "n/a",
+          "nan",
+          "null"
+        ],
+        "pandas_reader": {
+          "encoding": "utf-8",
+          "engine": "python",
+          "keep_default_na": false,
+          "nullable_columns": [
+            "voltageR",
+            "voltageS",
+            "voltageT",
+            "voltageRS",
+            "voltageST",
+            "voltageTR",
+            "currentR",
+            "currentS",
+            "currentT",
+            "activePower",
+            "powerFactorR",
+            "powerFactorS",
+            "powerFactorT",
+            "reactivePowerLagging"
+          ],
+          "on_bad_lines": "error",
+          "skip_blank_lines": false
+        },
+        "preflight_rows": 4096,
+        "schema_fingerprint": "bfbae04acf003693e69b6507ed65e59927ffe8a0e0814b8f29652b1b1c1c61c0",
+        "schema_version": 1
+      },
+      "read_dtypes": {
+        "accumActiveEnergy": "int64",
+        "activePower": "float32",
+        "currentR": "float32",
+        "currentS": "float32",
+        "currentT": "float32",
+        "localtime": "int64",
+        "module(equipment)": "string",
+        "operation": "int8",
+        "powerFactorR": "float32",
+        "powerFactorS": "float32",
+        "powerFactorT": "float32",
+        "reactivePowerLagging": "float32",
+        "timestamp": "int64",
+        "voltageR": "float32",
+        "voltageRS": "float32",
+        "voltageS": "float32",
+        "voltageST": "float32",
+        "voltageT": "float32",
+        "voltageTR": "float32"
+      },
+      "required_columns": [
+        "module(equipment)",
+        "timestamp",
+        "localtime",
+        "operation",
+        "voltageR",
+        "voltageS",
+        "voltageT",
+        "voltageRS",
+        "voltageST",
+        "voltageTR",
+        "currentR",
+        "currentS",
+        "currentT",
+        "activePower",
+        "powerFactorR",
+        "powerFactorS",
+        "powerFactorT",
+        "reactivePowerLagging",
+        "accumActiveEnergy"
+      ],
+      "row_anomaly_cache": {
+        "max_rows": 100000,
+        "mode": "bounded_streaming_csv",
+        "retention_policy": "source_order_head",
+        "schema_version": 1
+      },
+      "runtime_versions": {
+        "numpy": "2.4.4",
+        "pandas": "3.0.2",
+        "python": "3.13.7"
+      },
+      "sample_per_chunk": 2500,
+      "sample_per_module": 8000,
+      "thresholds": {
+        "any_phase_voltage_severe": 198.0,
+        "current_unbalance_reference": 10.0,
+        "line_voltage_unbalance_reference": 2.0,
+        "mean_phase_voltage_low": 210.0,
+        "pf_low": 85.0
+      },
+      "window_minutes": 15
+    },
+    "runtime": {
+      "python": "3.13.7",
+      "packages": {
+        "numpy": "2.4.4",
+        "pandas": "3.0.2"
+      }
+    }
+  },
+  "scan_cache_fingerprint": "7cd76395cf5aedd2e4be62d8491982b1370fcd2adba77a1624fad7500bb8b816",
+  "scan_cache_artifacts": {
+    "window": {
+      "path": "window_15min.csv",
+      "bytes": 117872244,
+      "sha256": "e65f7fe0d1266b10da3c2f7cc63084ae019d7686c8e81b235c4a4498864a9c92",
+      "rows": 187213
+    },
+    "sample": {
+      "path": "balanced_sample.csv",
+      "bytes": 44075172,
+      "sha256": "2083720f3f17656035bb54b95d61eef6af20545e5c59dc77ce6481ae1bd0e44e",
+      "rows": 104000
+    },
+    "anomaly": {
+      "path": "row_level_anomalies.csv",
+      "bytes": 22160866,
+      "sha256": "fab1cc4bc41f44a90dfd25b1db890a2a059c23a26105074dd40dce462af82fc4",
+      "rows": 64963
+    },
+    "timestamp": {
+      "path": "timestamp_anomalies.csv",
+      "bytes": 940,
+      "sha256": "a8c0e7ecef29e34f958812fb393a3b27fa7445cf235a854c3f646ce3711ca55a",
+      "rows": 13
+    }
+  },
+  "generator": {
+    "path": "rtu_efficiency_analysis.py",
+    "sha256": "c9384c6f8630f82d1331df1b2789bad495b6e45d966d238ee58eefbf6211b485"
+  },
+  "analysis_config": {
+    "scan_contract": {
+      "window_minutes": 15,
+      "expected_interval_seconds": 5,
+      "min_window_coverage": 0.8,
+      "thresholds": {
+        "any_phase_voltage_severe": 198.0,
+        "current_unbalance_reference": 10.0,
+        "line_voltage_unbalance_reference": 2.0,
+        "mean_phase_voltage_low": 210.0,
+        "pf_low": 85.0
+      }
+    },
+    "profile_percentiles": [
+      0.01,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      0.99
+    ],
+    "load_deciles": 10,
+    "mad_multiplier": 1.4826,
+    "zero_scale_epsilon": 1e-12,
+    "expected_load_scale": 2.0,
+    "risk_watch_quantile": 0.95,
+    "risk_high_quantile": 0.99,
+    "top_window_count": 50,
+    "reason_count": 2,
+    "min_episode_windows": 2,
+    "trend_days": 30,
+    "meter_max_abs_error_pct": 0.1,
+    "component_clip_min": 0.0,
+    "component_clip_max": 6.0,
+    "component_weights": {
+      "load_z": 0.2,
+      "pf_z": 0.15,
+      "reactive_z": 0.1,
+      "current_imbalance_z": 0.1,
+      "voltage_imbalance_z": 0.05,
+      "i2_loss_z": 0.05,
+      "low_pf_exposure_score": 0.2,
+      "low_voltage_exposure_score": 0.15
+    }
+  },
+  "unit_config": {
+    "units_confirmed": false,
+    "active_power_unit": "native",
+    "accumulated_energy_unit": "native",
+    "active_power_to_watts": null,
+    "accumulated_energy_to_wh": null
+  },
+  "artifacts": {
+    "anomaly_runs.csv": {
+      "path": "anomaly_runs.csv",
+      "rows": 73375,
+      "bytes": 8981700,
+      "sha256": "0edd25e36c2db2c0802df845e7c4993612b2c4e64204ce0dfe0524a585b8021f"
+    },
+    "monthly_anomaly_exposure.csv": {
+      "path": "monthly_anomaly_exposure.csv",
+      "rows": 65,
+      "bytes": 3130,
+      "sha256": "edb0db5af6e7750e16a2ca38ebba70b620017d59d1d8442a1533efcd9d9594a9"
+    },
+    "scored_15min_windows.csv": {
+      "path": "scored_15min_windows.csv",
+      "rows": 187200,
+      "bytes": 196344113,
+      "sha256": "92e215aa4342b9cf9ba0ce32bdc024be9b92a7251d3ab430de51ec70d9470d2d"
+    },
+    "top_risk_windows.csv": {
+      "path": "top_risk_windows.csv",
+      "rows": 50,
+      "bytes": 11097,
+      "sha256": "295aa320cb613ace4fc06ffbde348b0392c075172b617bfaac27b1071f17c792"
+    },
+    "top_relative_excess_windows.csv": {
+      "path": "top_relative_excess_windows.csv",
+      "rows": 50,
+      "bytes": 55100,
+      "sha256": "90d26b738725b47ea6ea88a111ceda4d6036be13b690e5ddcaeecdf6bc07b380"
+    },
+    "persistent_15min_episodes.csv": {
+      "path": "persistent_15min_episodes.csv",
+      "rows": 629,
+      "bytes": 106168,
+      "sha256": "0ae0d05d03e032bc01092d0dcdc2f884897c5916c76b7ee9d6b4b7d30a5a7de4"
+    },
+    "daily_equipment_metrics.csv": {
+      "path": "daily_equipment_metrics.csv",
+      "rows": 1950,
+      "bytes": 308522,
+      "sha256": "7cb6a8d57510e5fff441cafcd71b2b5cfc8d36c54f864e53b3fb70094f131f11"
+    },
+    "early_vs_late_30day.csv": {
+      "path": "early_vs_late_30day.csv",
+      "rows": 13,
+      "bytes": 2479,
+      "sha256": "8eff50ca94ca79de9e4265f7e92bd9fcb528cff7d7569d9d8b3c84156312cf26"
+    },
+    "module_diagnostic_summary.csv": {
+      "path": "module_diagnostic_summary.csv",
+      "rows": 13,
+      "bytes": 2984,
+      "sha256": "2ca2b7539e47507c94aa4adfeb57547b057ad1eff6f6df7d6b7c8adf58eb2fcc"
+    },
+    "anomaly_run_summary.csv": {
+      "path": "anomaly_run_summary.csv",
+      "rows": 4,
+      "bytes": 404,
+      "sha256": "dc222c02b5fa7c95c22c9a25548d702868d8ffe0692ea610a595b15ed85f9285"
+    },
+    "meter_consistency_summary.csv": {
+      "path": "meter_consistency_summary.csv",
+      "rows": 8,
+      "bytes": 371,
+      "sha256": "51cdc8dd4e61a675b942d1ad00bb7914cf1b7ac8ea8dc22034eef2f19a5bd2da"
+    }
+  }
+}
