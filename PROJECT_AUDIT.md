@@ -65,6 +65,7 @@
 | REPORT-001 | P2 | DONE | 월별·설비별 상대 진단지표 변화 감지와 자동 보고서 생성 | metadata-bound 일별 valid-window 1,950행·월별 all-window 65행만 읽어 65개 월 진단·260개 상대 변화·13개 최신 검토행 생성; fingerprint `34026fb5...f4f4`, 4 artifact SHA 결정성, 수식·scope·coverage·privacy·변조·stale source·SH→EX·metadata-last 8개 회귀와 독립 evaluator 통과; 최신 2025-04 provisional, review/priority 0개; 실제 숫자는 전체 Git 제외 |
 | CI-001 | P2 | BLOCKED | 원본 데이터 없이 실행되는 정적 검사·합성 fixture 테스트 CI 추가 | 로컬 workflow는 불변 SHA의 checkout v4.3.0/setup-python v5.6.0/setup-node v4.4.0, credential 비보존, `pip check`, Python 126개, dashboard no-write→type/lint/build·4개·npm audit, ebook `--verify`, 빠른 평가와 PUBLIC fail gate를 모두 통과; `.github/`가 아직 untracked이고 실제 원격 run은 PRIVATE 전환·push 승인 필요 |
 | DOCS-001 | P2 | DONE | 현재 공개·Release·라이선스 상태와 재현·검증 인계 문서를 실제 상태에 맞춤 | README/DATASET/Release 초안에 현재 PUBLIC·Release 미게시를 명시하고 새 clone 다운로드 불가를 고지; ZIP+CSV verifier, `npm ci`·no-write 우선 dashboard 순서, fast/full/dashboard/ebook 합격 명령, 전자책 라이선스 미결정 범위 문서화 |
+| PUBLISH-001 | P2 | DONE | 승인된 agent 브랜치에 안전한 변경을 push하고 검토 가능한 draft PR 생성 | 2026-07-14 사용자 공개 승인 후 commit `9bb1d10`의 107개 변경 파일을 `agent/rtu-audit-20260714`에 push; draft PR #1 생성; raw CSV/ZIP·private sensitivity/dashboard snapshot은 제외하고 `main`은 변경하지 않음 |
 | UX-001 | P3 | DONE | 설비·기간·임계값을 탐색하는 읽기 전용 대시보드 | 여섯 요약 CSV를 metadata 행·byte·SHA와 대조해 843,280-byte JSON(SHA `32f36f3b...b283`)으로 변환; `EQ-01`~`EQ-13` 출력 내부 가명만 표시하되 저장소 동반 요약으로 재연결 가능하고 공개 미승인임을 UI에 명시; stale snapshot을 덮어쓰기 전에 차단, 4개 회귀·build·lint·typecheck·HTTP 200·npm 취약점 0·전체 평가 PASS |
 | EBOOK-002 | P3 | DONE | 전자책 TOC 쪽수·수식 조판의 추가 편집 품질 개선 | 70개 목차 링크의 자리표시자→PDFKit 목적지→실제 쪽수→최종 목적지 안정성 2단계 검증; 표시 수식 24개 native MathML·수식형 text block 71개 조판, raw LaTeX 0; PDF SHA `41998cc2...659`, raster `1de346cf...794e`, fingerprint `ccf038ae...9177`; 121쪽·7 contact sheet와 주요 27쪽 원본 시각 승인 PASS |
 | MODEL-001 | P3 | BLOCKED | 현장 라벨 확보 후 시계열 검증 기반 이상 탐지/예지 모델 평가 | 누수 없는 시계열 분할과 정답 라벨 필요 |
@@ -145,7 +146,7 @@
 | 2 | P0 해결 및 P1 상태·결정 이유 기록 | NOT PROVEN | `SEC-001` P0가 원격 `PUBLIC` 상태로 BLOCKED; PRIVATE 전환 또는 공개용 재설계 결정 필요 |
 | 3 | 전체 평가 성공 | PROVEN | `--full` exit 0, 28 PASS·0 WARN·0 FAIL; ZIP/CSV SHA·schema·33,696,013행까지 검증 |
 | 4 | 원본·코드·파라미터·환경·캐시·결과 provenance 검증 | PROVEN | EDA/detail metadata의 raw SHA·코드 해시·파라미터·환경·cache/result byte/SHA 결속과 full evaluator 교차검사 |
-| 5 | 새 clone에서 문서 순서로 핵심 분석 재현 | NOT PROVEN | `dataset-v1.0` Release가 없고 raw CSV/ZIP은 Git 제외; 현재 작업 tree의 신규 핵심 파일도 원격 push 전이라 fresh clone 증거가 없음 |
+| 5 | 새 clone에서 문서 순서로 핵심 분석 재현 | NOT PROVEN | 안전한 107개 파일은 `agent/rtu-audit-20260714` 및 draft PR #1에 올라갔지만 `dataset-v1.0` Release가 없고 raw CSV/ZIP은 Git 제외되어 실제 핵심 분석을 fresh clone에서 실행할 수 없음 |
 | 6 | 단위·시간대·임계값·이상 점수 한계가 코드·문서와 일치 | PROVEN | `SCI-001` native/unconfirmed 계약, `DATA-001` localtime/rollback 계약, `check_analysis_semantics`, `check_explanation_unit_contract`, 단위·시간·분석 회귀 통과 |
 | 7 | 코드·데이터·전자책 공개 범위·라이선스 결정 | NOT PROVEN | README/DATASET/Release 초안이 code/data/ebook 권리·공개 범위를 미결정으로 표시; `LEGAL-001` 및 `SEC-001` 사용자·권리자 결정 필요 |
 | 8 | 구현 항목별 검증 명령·결과·남은 위험 갱신 | PROVEN | 우선순위 작업표, 핵심 발견·강점, 추가 작업 목록, 평가 이력, 본 최종 감사표가 최신 테스트·평가·BLOCKED 이유를 기록 |
@@ -225,3 +226,4 @@
 | 2026-07-14 | SEC-GATE/DOCS 후 전체 회귀·평가 | `python3 -W error::ResourceWarning -m unittest discover -s tests -q`, fast evaluator, `python3 scripts/evaluate_project.py --full --json-out evaluation/baseline-2026-07-14.json` | PASS | Python 126/126; fast 26 PASS·1 expected WARN·0 FAIL; 141개 non-ignored 파일, full 27 PASS·0 WARN·0 FAIL, 실제 4.9 GB CSV·33,696,013행부터 dashboard·전자책까지 대조 |
 | 2026-07-14 | SCI-001 설명 스크립트 단위 드리프트 수정 | `python3 -m unittest tests.test_project_evaluator tests.test_rtu_units -v` | PASS | 사례 수치의 W/kW/Wh 단정을 native unit/native-unit-hours로 정정하고 SI 단위 재발 방지 회귀 추가 |
 | 2026-07-14 | 최종 전체 회귀·평가 | `python3 -W error::ResourceWarning -m unittest discover -s tests -q`, `python3 scripts/evaluate_project.py --full --json-out evaluation/baseline-2026-07-14.json` | PASS | Python 127/127; full 28 PASS·0 WARN·0 FAIL; 141개 non-ignored 파일·실제 4.9 GB CSV·33,696,013행·dashboard·전자책 대조 |
+| 2026-07-14 | 승인된 공개 branch 게시 | `git push -u origin agent/rtu-audit-20260714`, GitHub draft PR 생성 | PASS | commit `9bb1d10`, 107개 변경 파일, PR #1; raw CSV/ZIP·private sensitivity/dashboard snapshot 제외; `main` 미변경 |
