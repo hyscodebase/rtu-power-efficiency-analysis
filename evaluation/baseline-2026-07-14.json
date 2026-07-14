@@ -63,7 +63,7 @@
     {
       "status": "PASS",
       "name": "Git artifact hygiene",
-      "detail": "73 tracked files exclude raw data and local noise; numeric conflict-copy suffixes remain ignored"
+      "detail": "134 tracked files exclude raw data and local noise; numeric conflict-copy suffixes remain ignored"
     },
     {
       "status": "PASS",
