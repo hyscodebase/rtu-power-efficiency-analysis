@@ -1,4 +1,4 @@
-module(equipment),window_start,diagnostic_risk_score,main_reason,active_power_mean,relative_excess_energy_wh,pf_vi_weighted_pct,low_pf_exposure_pct,mean_phase_voltage,low_voltage_exposure_pct,current_unbalance_pct,line_voltage_unbalance_pct
+module(equipment),window_start,diagnostic_risk_score,main_reason,active_power_mean,relative_excess_active_power_time_native_hours,pf_vi_weighted_pct,low_pf_exposure_pct,mean_phase_voltage,low_voltage_exposure_pct,current_unbalance_pct,line_voltage_unbalance_pct
 15(예비건조기),2025-02-01 15:45:00,1.5404316764743389,"low aggregated PF, high reactive ratio",3036.4994459364148,0.0,90.71951338567872,5.0,215.151148308648,0.0,43.44620749543323,0.6935950425260613
 13(3호기),2025-01-19 21:45:00,1.4421732261449116,"relative excess load, high reactive ratio",3256.84388156467,41.350842567172435,92.40430754686838,0.0,214.96051864624025,0.5555555555555556,40.14426007435844,0.6766328442019012
 17(6호기),2025-02-22 12:45:00,1.4352710722488193,"high reactive ratio, relative excess load",3142.840500217014,10.133041731702974,92.13005020469556,2.2222222222222223,215.04761089748808,0.0,43.88728817007309,0.6607070916086886

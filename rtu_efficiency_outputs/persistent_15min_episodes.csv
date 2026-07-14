@@ -1,4 +1,4 @@
-module(equipment),episode_id,start,last_window_start,windows,mean_risk,max_risk,relative_excess_energy_wh,mean_pf,low_pf_exposure_pct,low_voltage_exposure_pct,end,duration_minutes
+module(equipment),episode_id,start,last_window_start,windows,mean_risk,max_risk,relative_excess_active_power_time_native_hours,mean_pf,low_pf_exposure_pct,low_voltage_exposure_pct,end,duration_minutes
 17(6호기),832,2025-02-25 11:00:00,2025-02-25 11:45:00,4,0.9103143076971889,1.4118978334266048,1.298999018113932,91.94852671143003,2.0833333333333335,0.0,2025-02-25 12:00:00,60
 15(예비건조기),979,2025-02-27 22:45:00,2025-02-27 23:00:00,2,1.1298305555741657,1.3866754326028314,7.3850643893093775,91.81146864551769,2.5,0.0,2025-02-27 23:15:00,30
 15(예비건조기),1281,2025-03-28 01:45:00,2025-03-28 02:00:00,2,1.0475790362307718,1.379693474464848,15.88744042266842,91.75450733200859,2.2222222222222223,0.0,2025-03-28 02:15:00,30

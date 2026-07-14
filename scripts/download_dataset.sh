@@ -9,6 +9,7 @@ CSV="rtu_data_full.csv"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 CHECKSUM_FILE="${ROOT_DIR}/data/rtu_data_full.csv.zip.sha256"
+CSV_CHECKSUM_FILE="${ROOT_DIR}/data/rtu_data_full.csv.sha256"
 
 cd "${ROOT_DIR}"
 
@@ -23,31 +24,9 @@ if [[ ! -f "${ASSET}" ]]; then
     --dir "${ROOT_DIR}"
 fi
 
-python3 - "${ASSET}" "${CHECKSUM_FILE}" <<'PY'
-from __future__ import annotations
-
-import hashlib
-import sys
-from pathlib import Path
-
-asset = Path(sys.argv[1])
-checksum_file = Path(sys.argv[2])
-expected = checksum_file.read_text(encoding="utf-8").split()[0]
-
-digest = hashlib.sha256()
-with asset.open("rb") as stream:
-    for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
-        digest.update(chunk)
-
-actual = digest.hexdigest()
-if actual != expected:
-    raise SystemExit(f"SHA-256 mismatch: expected {expected}, got {actual}")
-print(f"SHA-256 verified: {actual}")
-PY
-
-if [[ -f "${CSV}" ]]; then
-  echo "Dataset already exists: ${ROOT_DIR}/${CSV}"
-else
-  unzip -n "${ASSET}" "${CSV}"
-  echo "Dataset extracted: ${ROOT_DIR}/${CSV}"
-fi
+python3 scripts/verify_dataset.py \
+  --archive "${ASSET}" \
+  --archive-checksum "${CHECKSUM_FILE}" \
+  --csv "${CSV}" \
+  --csv-checksum "${CSV_CHECKSUM_FILE}" \
+  --member "${CSV}"

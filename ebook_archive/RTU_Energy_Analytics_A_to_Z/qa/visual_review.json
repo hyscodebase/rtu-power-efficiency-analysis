@@ -1,0 +1,18 @@
+{
+  "visual_review_schema_version": 1,
+  "status": "PASS",
+  "reviewer": "OpenAI Codex",
+  "reviewed_at": "2026-07-14T05:32:19.726748+00:00",
+  "notes": "Inspected all 7 contact sheets and original-resolution pages 3-4, 11, 15-16, 18, 20, 22, 28, 48, 50, 52, 54, 58, 60, 62, 64, 73, 78-84, 98, and 111. TOC numbers/leaders, native MathML, formula blocks, long-expression wrapping, page boundaries, figures, tables, and the former blank-page boundary are legible with no clipping, overlap, or orphan blank page.",
+  "pdf_sha256": "41998cc237abc7fb33f52b7075138b7eb549728288a6590e0e4365c651b65659",
+  "rendered_pages_sha256": "1de346cf4f7ceaa6045c3cbbc107f1e0d6da2e0d3e308f249949543bf846794e",
+  "contact_sheet_sha256": {
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-001-020.png": "926e1030b6f46f2c637db5744ade534f3e2ae876d01b3ee81e5a0f2867e2c4f9",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-021-040.png": "85636478a6990e3f92ab9cab451605ee685e864cbccf6bb82710bac31f5266c1",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-041-060.png": "dcc49e132512cea69f7bafbeaa0c42dd9a76ab74e4ce5828c48fb7fa708e31a1",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-061-080.png": "898cfe2d313e8078f5ac4ef8148505f833ed494afcd225ac76ff5b3d053f7288",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-081-100.png": "e40744da69cab4809084b6369c148a86bc9545c31a778f3045a3a448176f0f28",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-101-120.png": "03178cda832881b4fadad36658e105e55f2942c8cc30ebad16482fff2f925520",
+    "ebook_archive/RTU_Energy_Analytics_A_to_Z/qa/contact_sheets/contact-121-121.png": "1da8f79e89906e4fcaefdfd5bbbaf85ac2eef826aae999212912425d809fbeb8"
+  }
+}

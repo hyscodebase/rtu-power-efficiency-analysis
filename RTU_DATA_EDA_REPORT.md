@@ -6,10 +6,11 @@
 - File size: 4.57 GB
 - Rows: 33,696,013
 - Columns: 19
+- Raw schema preflight: v1 fingerprint `bfbae04acf00...`; exact ordered header and 4,096 leading rows validated before the full scan
 - Time range from `timestamp`: 2024-12-01 08:00:00 to 2025-04-30 07:00:00
 - Time range from `localtime`: 2024-12-01 00:00:00 to 2025-04-30 00:00:00
 - Unique modules: 13
-- Sampling used for distribution/correlation plots: 170,000 rows
+- Sampling used for distribution/correlation plots: 170,000 rows from a deterministic whole-stream priority sample (`splitmix64_priority_v1`, seed 42), capped at 170,000 rows and independent of CSV chunk boundaries
 
 ## Key Findings
 
@@ -17,7 +18,7 @@
 - `timestamp` is offset from `localtime` by either +8 hours or +7 hours, so calendar-based EDA outputs use `localtime`.
 - Missing values were not observed in the scanned file for core columns, but quality checks found edge cases worth validating.
 - `operation` is highly imbalanced if only one state dominates; use the operation distribution before training or anomaly modeling.
-- `activePower` ranges from 864.44 to 5,220.93, with sample median 3,010.15 and sample p99 4,597.46.
+- `activePower` ranges from 864.44 to 5,220.93, with sample median 3,007.70 and sample p99 4,600.20.
 - `reactivePowerLagging` ranges from 89.44 to 1,550.63.
 - Phase current max across R/S/T is 30.00; power factor range across R/S/T is 60.00 to 100.00.
 - `accumActiveEnergy` should be treated as a cumulative meter value and checked per module before using deltas.
@@ -39,6 +40,26 @@ Computed as `timestamp` converted from epoch milliseconds minus parsed `localtim
 
 - `8 hours` (`28,800` seconds): 22,042,800 rows (65.42%)
 - `7 hours` (`25,200` seconds): 11,653,213 rows (34.58%)
+
+## Time-axis Contract
+
+- Calendar grouping, display dates, and wall-clock sequence analysis currently use parsed `localtime`.
+- `localtime` is timezone-naive. It is the current analysis calendar axis, not a claim that its IANA timezone or absolute UTC instant has been validated.
+- `timestamp` remains an observed epoch-millisecond quality field; it is not treated as a unique row key or used as the current calendar axis.
+- The `timestamp - localtime` offset changes from observed `+8 hours` to `+7 hours` at `2025-03-09 03:00:00` localtime for all 13 modules. The source-system timezone, meter configuration, DST status, and transformation history are unknown, so the offset change must not be labeled as DST or silently normalized to a guessed timezone.
+- Consumers must preserve both rows when `(module(equipment), timestamp)` collides. Silent timestamp-based deduplication, aggregation, or overwrite is prohibited; an explicit resolution must retain the raw rows and record its policy and collision count.
+
+### Adjacent versus non-adjacent duplicates
+
+The adjacent duplicate count and global key duplication answer different questions:
+
+- Adjacent duplicate `(module(equipment), timestamp)` steps in file order: **0**. No consecutive pair has an equal timestamp.
+- Each rollback moves from `10:59:55` to `10:00:00` while `localtime` advances by five seconds. At the observed 5,000 ms cadence, the repeated inclusive range contains `(3,595,000 / 5,000) + 1 = 720` timestamp values per module.
+- Estimated non-adjacent duplicate `(module(equipment), timestamp)` keys: **9,360** (`720 × 13`).
+- Estimated rows participating in those duplicate keys: **18,720**.
+- Estimated excess occurrences above key uniqueness: **9,360**.
+
+These duplicate counts are derived from the committed full-scan interval, rollback, offset, and module summaries rather than a new group-by over the 4.9 GB raw CSV. They are exact under the observed complete 5-second cadence around the recorded rollback, but remain labeled estimates until a canonical full-data duplicate-key counter is added.
 
 ## Timestamp Rollback Rows
 
@@ -105,7 +126,9 @@ Computed as `timestamp` converted from epoch milliseconds minus parsed `localtim
 - Power factor outside 0-100 rows: 0
 - Non-monotonic `accumActiveEnergy` adjacent steps in file order: 0
 - Non-positive adjacent timestamp steps in file order: 13
-- Adjacent duplicate `(module, timestamp)` steps in file order: 0
+- Adjacent duplicate `(module, timestamp)` steps in file order: 0 (consecutive equality only)
+- Estimated non-adjacent duplicate `(module, timestamp)` keys caused by the rollback: 9,360
+- Estimated rows participating in non-adjacent duplicate keys: 18,720 (9,360 excess occurrences)
 
 ## Generated Files
 

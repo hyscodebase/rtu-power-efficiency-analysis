@@ -1,0 +1,149 @@
+{
+  "summary": {
+    "PASS": 28,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "results": [
+    {
+      "status": "PASS",
+      "name": "inventory",
+      "detail": "141 non-ignored files inspected"
+    },
+    {
+      "status": "PASS",
+      "name": "required workflow files",
+      "detail": "63 required workflow files present"
+    },
+    {
+      "status": "PASS",
+      "name": "Codex goal configuration",
+      "detail": "project goals explicitly enabled"
+    },
+    {
+      "status": "PASS",
+      "name": "raw-data-free CI workflow",
+      "detail": "read-only pull request workflow keeps checkout credentials ephemeral, checks all Python sources, dashboard TypeScript/lint/build/tests and ebook bindings without raw data, and fails closed on PUBLIC visibility"
+    },
+    {
+      "status": "PASS",
+      "name": "JSON and Notebook syntax",
+      "detail": "16 JSON/Notebook files parse"
+    },
+    {
+      "status": "PASS",
+      "name": "Notebook stored outputs",
+      "detail": "RTU_DATA_EDA.ipynb 0/2 executed; RTU_Power_Efficiency_Analysis.ipynb 0/15 executed"
+    },
+    {
+      "status": "PASS",
+      "name": "Python syntax",
+      "detail": "30 Python files compile"
+    },
+    {
+      "status": "PASS",
+      "name": "shell syntax",
+      "detail": "1 shell files parse"
+    },
+    {
+      "status": "PASS",
+      "name": "unit and regression tests",
+      "detail": "unit and regression tests pass"
+    },
+    {
+      "status": "PASS",
+      "name": "Markdown local links",
+      "detail": "local links in 19 Markdown files resolve"
+    },
+    {
+      "status": "PASS",
+      "name": "credential signatures",
+      "detail": "110 small text files scanned; no credential signatures"
+    },
+    {
+      "status": "PASS",
+      "name": "Git artifact hygiene",
+      "detail": "73 tracked files exclude raw data and local noise; numeric conflict-copy suffixes remain ignored"
+    },
+    {
+      "status": "PASS",
+      "name": "dataset contract",
+      "detail": "rows/columns/modules and ZIP/CSV checksum references agree; ZIP SHA 0141f850d2bf..., CSV SHA 3b4e1ff2125c..."
+    },
+    {
+      "status": "PASS",
+      "name": "raw CSV schema contract",
+      "detail": "schema v1 bfbae04acf00... enforces exact 19-column order, bounded preflight, and wide-parse validation before every chunk normalization"
+    },
+    {
+      "status": "PASS",
+      "name": "basic EDA semantics",
+      "detail": "bounded splitmix64_priority_v1 sampling (170000/170000 rows) and hourly public schema agree"
+    },
+    {
+      "status": "PASS",
+      "name": "analysis provenance",
+      "detail": "EDA and detailed outputs bind UTC generation time, Git, raw SHA, code hashes, parameters, and runtime versions"
+    },
+    {
+      "status": "PASS",
+      "name": "CSV output structure",
+      "detail": "23 non-ignored CSV outputs have headers"
+    },
+    {
+      "status": "PASS",
+      "name": "efficiency scanner architecture",
+      "detail": "typed scan/cache API and CLI are importable; Notebook only orchestrates them"
+    },
+    {
+      "status": "PASS",
+      "name": "efficiency analysis architecture",
+      "detail": "typed config/result/analyze/validate/export/CLI API is import-safe; exclusive analysis lock and metadata-last commit are enforced; Notebook only presents shared post-scan results"
+    },
+    {
+      "status": "PASS",
+      "name": "downstream analysis metadata integrity",
+      "detail": "schema/code/scan provenance/native units and 11 CSV records agree; 11 local CSVs hashed; ignored large artifacts verified when present"
+    },
+    {
+      "status": "PASS",
+      "name": "SENS-001 sensitivity integrity",
+      "detail": "SENS-001 code/source/fingerprint/config/pseudonymization and five artifacts agree; CSV schema/finite/sort/baseline/caveat invariants pass; initial SH snapshot and SH-to-EX stale-writer revalidation plus metadata-last commit are static; local ignored scored-window hash/rows verified"
+    },
+    {
+      "status": "PASS",
+      "name": "REPORT-001 local change-report contract",
+      "detail": "REPORT-001 current analysis metadata and exact daily/monthly source records agree; typed aggregate-only API, SH-to-EX stale-source revalidation, result-integrity validation, metadata-last atomic commit, ignored/untracked local outputs, exact schemas/sorts/finite values/scope-separated formulas/screening/config/privacy/caveats/fingerprint and four artifact hashes pass"
+    },
+    {
+      "status": "PASS",
+      "name": "analysis unit semantics",
+      "detail": "default native-unit mode, guarded SI comparison, v9 shared scanner cache, and N-1 localtime integration agree"
+    },
+    {
+      "status": "PASS",
+      "name": "explanation unit contract",
+      "detail": "case-study explanation keeps unconfirmed/native values out of W/kW/Wh claims"
+    },
+    {
+      "status": "PASS",
+      "name": "bounded anomaly cache",
+      "detail": "bounded source-order anomaly cache keeps 64,963/100,000 rows, records zero drops, and v9 binds four cache artifacts; four private CSVs have matching rows/bytes/SHA"
+    },
+    {
+      "status": "PASS",
+      "name": "pseudonymized local dashboard",
+      "detail": "direct-name-free, output-local pseudonym snapshot 843,280 bytes; repository-context re-linkage and no-public-release caveats, 13 aliases, 2,720 source rows, six artifact hashes, no-write freshness check, and read-only UI agree"
+    },
+    {
+      "status": "PASS",
+      "name": "ebook artifact integrity",
+      "detail": "PDF 121 pages; schema-v2 inputs/artifacts, 70 numbered TOC links, 24 native MathML blocks, 7 figures, 12 external links, render QA, contact sheets, and visual review are bound"
+    },
+    {
+      "status": "PASS",
+      "name": "full local dataset integrity",
+      "detail": "local ZIP hash, CSV size/schema/SHA-256, and 33,696,013 rows agree"
+    }
+  ]
+}
